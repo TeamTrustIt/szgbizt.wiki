@@ -314,6 +314,7 @@ Mivel webes alkalmazásról van szó, ezért a funkcióit UI tesztekkel fogjuk e
 ### **Alkalmazás**
 
 Az alkalmazás elkészülésekor penetrációs tesztelést is fogunk végezni a Burp Suite program segítségével, annak érdekében, hogy az eddig elkerült hibákat esetlegesen felfedezzük.
+
 Ilyenek lehetnek például: Injection, Autentikációs problémák, Access Control problémák, XSS
 
 
