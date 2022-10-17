@@ -92,7 +92,7 @@ A leírtak alapján két emberi assetre van szükségünk: a felhasználókra é
 
 A fenti felhasználó és adminisztrátor use-case diagrammját, és a részletezett asseteket összefoglaló adatfolyam diagramot a következő 5. ábra szemlélteti:
 
-![5.ábra - A rendszer adatfolyam diagramja](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra5.png)
+![4.ábra - A rendszer adatfolyam diagramja](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra4.png)
 
 
 
@@ -167,7 +167,7 @@ Mivel a rendszerben több funkció is szerepkörhöz kötött, így egy olyan ko
 
 A rendszer komponens diagramján feltüntettük a biztonsági követelményeket, UMLsec segítségével. A rendszerben kritikus fontosságú erőforrások az adatbázisok és a napló, ezért ezeket <<critical>> sztereotípiával láttuk el. Az adatbázisokat és naplókat felhasználó komponensek dependenciákon keresztül mutatják függőségüket az erőforrásoktól. Ezeken sztereotípiákkal jelezzük a biztosítandó biztonsági követelményeket. A felhasználók számára elérhető interfészeken tagged value-k mutatják, hogy az azt megvalósító komponenseknek a rendszer milyen aspektusait kell megvédeniük.
 
-![6.ábra - Komponens diagram UMLsec kiterjesztéssel](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra6.png)
+![5.ábra - Komponens diagram UMLsec kiterjesztéssel](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra5.png)
 
 
 
@@ -181,7 +181,7 @@ A rendszer viselkedésének tervezéséhez a use-case-ek alapján készültek el
 
 A felhasználói fiók létrehozásának folyamata a 7. ábrán látható. A felhasználó az adatai megadásával - név, felhasználónév, jelszó, email - elküld egy regisztrálási kérést a felhasználói adatkezelőnek. A felhasználói adatkezelő ellenőrzi, hogy a felhasználó létezik-e már. Ha létezik, “Sikertelen regisztráció” hibát küld vissza, egyébként pedig létrehoz egy új felhasználót, majd sikeresen visszatér “Sikeres regisztráció” üzenettel. Közben a háttérben naplózási munkát végez.
 
-![*7.ábra - Szekvencia diagram felhasználói fiók létrehozásáról*](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra7.PNG)
+![*6.ábra - Szekvencia diagram felhasználói fiók létrehozásáról*](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra6.PNG)
 
 
 
@@ -189,7 +189,7 @@ A felhasználói fiók létrehozásának folyamata a 7. ábrán látható. A fel
 
 A bejelentkezés folyamata a 8. ábrán látható. A felhasználó vagy admin a felhasználónevét és jelszavát elküldi, a felhasználói adatkezelő pedig validálja ezeket a bejelentkezési adatokat. Amennyiben az adatok helyesek, egy autentikációs tokent kér az AA komponenstől. Az AA komponens legenerálja ezt a tokent és visszaküldi, ezzel sikeresen megtörtént a bejelentkezés is. Amennyiben nem valid adatok lettek beküldve, “Sikertelen bejelentkezés” hibával jelez. Háttérben a naplózás folyamatosan aktív.
 
-![*8.ábra - Szekvencia diagram a bejelentkezésről*](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra8.PNG)
+![*7.ábra - Szekvencia diagram a bejelentkezésről*](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra7.PNG)
 
 
 
@@ -198,7 +198,7 @@ A bejelentkezés folyamata a 8. ábrán látható. A felhasználó vagy admin a 
 A felhasználói fiók törlése a 9.ábrán látható. A felhasználótól vagy admintól érkezik egy felhasználói fiók törlésére vonatkozó kérés, a felhasználói azonosítót és az autentikációs tokent megadva. Elsőként a token validálása történik meg az AA komponens segítségével, amennyiben ez érvényes és a szerepkörök is ellenőrizve lettek, visszaküld egy választ. A felhasználói adatkezelő admin esetében elvégzi a fiók törlését, felhasználónál még ellenőrzi, hogy a saját fiókját szándékozik kitörölni. Amennyiben igen, kitörli a fiókot, egyébként meg “Sikertelen kérés” hibával tér vissza.
 Ha a token validálása nem volt sikeres, szintén “Sikertelen kérés” hibával tér vissza. Háttérben a naplózás folyamatosan aktív.
 
-![*9.ábra - Szekvencia diagram felhasználói fiók törléséről*](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra9.PNG)
+![*8.ábra - Szekvencia diagram felhasználói fiók törléséről*](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra8.PNG)
 
 
 
@@ -209,7 +209,7 @@ Elsőként a token validálása történik, amennyiben az megfelelő, az AA komp
 Ha a token validálása nem volt sikeres, szintén “Sikertelen kérés” hibával tér vissza. 
 Háttérben a naplózás folyamatosan aktív.
 
-![*10.ábra - Szekvencia diagram felhasználói adat módosításáról*](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra10.PNG)
+![*9.ábra - Szekvencia diagram felhasználói adat módosításáról*](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra9.PNG)
 
 
 
@@ -220,7 +220,7 @@ Elsőként a token validálása történik, amennyiben az megfelelő, az AA komp
 Ha a token validálása nem volt sikeres, “Sikertelen kérés” hibával tér vissza. 
 Háttérben a naplózás folyamatosan aktív.
 
-![*11.ábra - Szekvencia diagram felhasználói adat lekérdezésről*](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra11.PNG)
+![*10.ábra - Szekvencia diagram felhasználói adat lekérdezésről*](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra10.PNG)
 
 
 
@@ -230,7 +230,7 @@ CAFF fájl feltöltése a 12. ábrán látható. A felhasználótól érkező k�
 Ha a token validálása nem volt sikeres, “Sikertelen kérés” hibával tér vissza. 
 Háttérben a naplózás folyamatosan aktív.
 
-![*12.ábra - Szekvencia diagram CAFF fájl feltöltéséről*](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra12.PNG)
+![*11.ábra - Szekvencia diagram CAFF fájl feltöltéséről*](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra11.PNG)
 
 
 
@@ -239,7 +239,7 @@ Háttérben a naplózás folyamatosan aktív.
 CAFF fájl letöltése a 13. ábrán látható. A felhasználótól érkező kérésben a fájl azonosítója és az autentikációs token találhatóak. Elsőként a token validálása történik, amennyiben az megfelelő, az AA komponens ellenőrzi még a szerepköröket és visszaküldi a választ a CAFF és hozzászólás adatkezelőnek. Ha ez a művelet sikeres volt, akkor a CAFF és hozzászólás adatkezelő lekéri és visszaadja a CAFF fájlt. Ha a token validálása nem volt sikeres, “Sikertelen kérés” hibával tér vissza. 
 Háttérben a naplózás folyamatosan aktív.
 
-![*13.ábra - Szekvencia diagram CAFF fájl letöltéséről*](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra13.PNG)
+![*12.ábra - Szekvencia diagram CAFF fájl letöltéséről*](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra12.PNG)
 
 
 
@@ -248,7 +248,7 @@ Háttérben a naplózás folyamatosan aktív.
 CAFF fájl törlése a 14. ábrán látható. A felhasználótól érkező kérésben a fájl azonosítója és az autentikációs token találhatóak. Elsőként a token validálása történik, amennyiben az megfelelő, az AA komponens ellenőrzi még a szerepköröket és visszaküldi a választ a CAFF és hozzászólás adatkezelőnek. Ha ez a művelet sikeres volt, akkor a CAFF és hozzászólás adatkezelő törli a CAFF fájlt és “Sikeres kérés” válasszal tér vissza. Ha a token validálása nem volt sikeres, “Sikertelen kérés” hibával tér vissza. 
 Háttérben a naplózás folyamatosan aktív.
 
-![*14.ábra - Szekvencia diagram CAFF fájl törléséről*](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra14.PNG)
+![*13.ábra - Szekvencia diagram CAFF fájl törléséről*](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra13.PNG)
 
 
 
@@ -257,7 +257,7 @@ Háttérben a naplózás folyamatosan aktív.
 CAFF fájl keresése a 15. ábrán látható. A felhasználótól érkező kérésben a fájl azonosítója és az autentikációs token találhatóak. Elsőként a token validálása történik, amennyiben az megfelelő, az AA komponens ellenőrzi még a szerepköröket és visszaküldi a választ a CAFF és hozzászólás adatkezelőnek. Ha ez a művelet sikeres volt, akkor a CAFF és hozzászólás adatkezelő megkeresi név alapján a CAFF fájlt és visszaadja a keresési találatot. Ha a token validálása nem volt sikeres, “Sikertelen kérés” hibával tér vissza. 
 Háttérben a naplózás folyamatosan aktív.
 
-![*15.ábra - Szekvencia diagram CAFF fájl keresése*](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra15.PNG)
+![*14.ábra - Szekvencia diagram CAFF fájl keresése*](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra14.PNG)
 
 
 
@@ -266,7 +266,7 @@ Háttérben a naplózás folyamatosan aktív.
 CAFF fájl és hozzászólások megjelenítése a 16. ábrán látható. A felhasználótól érkező kérésben a fájl azonosítója és az autentikációs token találhatóak. Elsőként a token validálása történik, amennyiben az megfelelő, az AA komponens ellenőrzi még a szerepköröket és visszaküldi a választ a CAFF és hozzászólás adatkezelőnek. Ha ez a művelet sikeres volt, akkor a CAFF és hozzászólás adatkezelő lekéri a CAFF fájlt, majd a hozzászólásokat is és visszaadja ezeket. Ha a token validálása nem volt sikeres, “Sikertelen kérés” hibával tér vissza. 
 Háttérben a naplózás folyamatosan aktív.
 
-![*16.ábra - Szekvencia diagram CAFF és hozzászólások megjelenítésére*](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra16.PNG)
+![*15.ábra - Szekvencia diagram CAFF és hozzászólások megjelenítésére*](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra15.PNG)
 
 
 
@@ -275,7 +275,7 @@ Háttérben a naplózás folyamatosan aktív.
 CAFF fájlhoz hozzászólás írása a 17. ábrán látható. A felhasználótól érkező kérésben a fájl azonosítója, az autentikációs token és a hozzászólás tartalma találhatóak. Elsőként a token validálása történik, amennyiben az megfelelő, az AA komponens ellenőrzi még a szerepköröket és visszaküldi a választ a CAFF és hozzászólás adatkezelőnek. Ha ez a művelet sikeres volt, akkor a CAFF és hozzászólás adatkezelő menti a hozzászólást az adott CAFF fájl-hoz, majd “Sikeres kérés” üzenettel tér vissza. Ha a token validálása nem volt sikeres, “Sikertelen kérés” hibával tér vissza. 
 Háttérben a naplózás folyamatosan aktív.
 
-![*17.ábra - Szekvencia diagram CAFF fájl megjegyzés írásához*](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra17.PNG)
+![*16.ábra - Szekvencia diagram CAFF fájl megjegyzés írásához*](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra16.PNG)
 
 
 
@@ -283,7 +283,7 @@ Háttérben a naplózás folyamatosan aktív.
 
 CAFF megjegyzés törlés a 18. ábrán látható. A felhasználótól érkező kérésben a fájl azonosítója, az autentikációs token és a hozzászólás azonosítója találhatóak. Elsőként a token validálása történik, amennyiben az megfelelő, az AA komponens ellenőrzi még a szerepköröket és visszaküldi a választ a CAFF és hozzászólás adatkezelőnek. Ha ez a művelet sikeres volt, akkor a CAFF és hozzászólás adatkezelő törli a hozzászólást az adott CAFF fájl-ról, majd “Sikeres kérés” üzenettel tér vissza. Ha a token validálása nem volt sikeres, “Sikertelen kérés” hibával tér vissza. Háttérben a naplózás folyamatosan aktív.
 
-![*18.ábra - Szekvencia diagram CAFF megjegyzés törlésére*](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra18.PNG)
+![*17.ábra - Szekvencia diagram CAFF megjegyzés törlésére*](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra17.PNG)
 
 
 
@@ -313,7 +313,8 @@ Mivel webes alkalmazásról van szó, ezért a funkcióit UI tesztekkel fogjuk e
 
 ### **Alkalmazás**
 
-Az alkalmazás elkészülésekor penetrációs tesztelést is fogunk végezni a Burp Suite program segítségével, annak érdekében, hogy az eddig elkerült hibákat esetlegesen felfedezzük.Ilyenek lehetnek például: Injection, Autentikációs problémák, Access Control problémák, XSS
+Az alkalmazás elkészülésekor penetrációs tesztelést is fogunk végezni a Burp Suite program segítségével, annak érdekében, hogy az eddig elkerült hibákat esetlegesen felfedezzük.
+Ilyenek lehetnek például: Injection, Autentikációs problémák, Access Control problémák, XSS
 
 
 
