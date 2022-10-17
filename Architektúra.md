@@ -134,7 +134,7 @@ A funkcionális és biztonsági követelmények meghatározása után elkezdhet�
 
 ### **Rendszer struktúrája**
 
-A rendszerünk több komponensből áll és 11 interfészt nyújt a felhasználók számára:
+A rendszerünk több komponensből áll és 12 interfészt nyújt a felhasználók számára:
 
 * *Felhasználói fiók létrehozása:* Ezen az interfészen keresztül tudnak a felhasználók saját fiókot regisztrálni maguknak
 
@@ -149,6 +149,8 @@ A rendszerünk több komponensből áll és 11 interfészt nyújt a felhasznál�
 * *CAFF fájl feltöltése:* Ezen az interfészen keresztül tud a felhasználó CAFF típusú fájlt feltölteni
 
 * *CAFF fájl letöltése:* Ezen az interfészen keresztül tud a felhasználó CAFF típusú fájlt letölteni
+
+* *CAFF fájl törlése:* Ezen az interfészen keresztül tud a felhasználó CAFF típusú fájlt törölni
 
 * *CAFF fájl keresés:* Ezen az interfészen keresztül tud a felhasználó CAFF típusú fájlt keresni
 
