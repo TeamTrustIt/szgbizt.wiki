@@ -8,12 +8,11 @@ CAFF Parser: C++
 
 
 ## Tagok
-Kapui Nikolett
 
-Kárpáti Zsófia Viktória
-
-Herczku Máté
-
-Torma Béla
-
-Varajti Ádám
+| Név                     | Github    |
+| ----------------------- | --------- |
+| Kapui Nikolett          |           |
+| Kárpáti Zsófia Viktória | zsof      |
+| Herczku Máté            | mherczku  |
+| Torma Béla              | Keytone14 |
+| Varajti Ádám            |           |
