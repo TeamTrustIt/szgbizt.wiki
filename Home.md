@@ -15,4 +15,4 @@ CAFF Parser: C++
 | Kárpáti Zsófia Viktória | zsof      |
 | Herczku Máté            | mherczku  |
 | Torma Béla              | Keytone14 |
-| Varajti Ádám            |           |
+| Varajti Ádám            | Naotha    |
