@@ -93,7 +93,7 @@ A leírtak alapján két emberi assetre van szükségünk: a felhasználókra é
 
 A fenti felhasználó és adminisztrátor use-case diagrammját, és a részletezett asseteket összefoglaló adatfolyam diagramot a következő 5. ábra szemlélteti:
 
-![5.ábra - A rendszer adatfolyam diagramja](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra5.PNG)
+![5.ábra - A rendszer adatfolyam diagramja](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra5.png)
 
 
 
@@ -166,7 +166,7 @@ Mivel a rendszerben több funkció is szerepkörhöz kötött, így egy olyan ko
 
 A rendszer komponens diagramján feltüntettük a biztonsági követelményeket, UMLsec segítségével. A rendszerben kritikus fontosságú erőforrások az adatbázisok és a napló, ezért ezeket <<critical>> sztereotípiával láttuk el. Az adatbázisokat és naplókat felhasználó komponensek dependenciákon keresztül mutatják függőségüket az erőforrásoktól. Ezeken sztereotípiákkal jelezzük a biztosítandó biztonsági követelményeket. A felhasználók számára elérhető interfészeken tagged value-k mutatják, hogy az azt megvalósító komponenseknek a rendszer milyen aspektusait kell megvédeniük.
 
-![6.ábra - Komponens diagram UMLsec kiterjesztéssel](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra6.PNG)
+![6.ábra - Komponens diagram UMLsec kiterjesztéssel](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra6.png)
 
 
 
