@@ -109,8 +109,28 @@ A támadó modell kidolgozása során a STRIDE keretrendszert használtuk fel. E
   - Fizikai támadás (Fizikai sérülés)
 - Jogosultság szint emelés (elevation of privilege) 
 
+Megszemélyesítéssel kapcsolatban veszélyforrásnak tekinthetők mind a felhasználók és mind az adminisztrátorok. Ekkor a támadó megkísérel egy másik user nevében műveletek végrehajtani. Ide tartoznak az olyan rendszer elleni támadások is, amikor valamelyik belső komponenst próbálják megszemélyesíteni. Erre különös figyelmet érdemes fordítani a CAFF parser és a backend többi részét képező komponens között, mivel ezek valamilyen külső úton kommunikálnak egymással, illetve az adatbázis -  rendszer kapcsolatok között. Az itt megemlítendő abuse case-k például:
+- Támadó megpróbál hozzáférni más felhasználó személyes adataihoz
+- Támadó megpróbálja törölni más felhasználó személyes adatait
+- Támadó megpróbálja módosítani más felhasználó személyes adatait
+- Támadó megpróbálja törölni más felhasználó hozzászólását
+- Támadó megpróbálja módosítani más felhasználó hozzászólását
+- Támadó megpróbálja törölni más felhasználó CAFF fájlját
+- Támadó megpróbálja megszemélyesíteni a CAFF parser-t, hogy fals adatot adjon vissza válaszban
 
+Hamisítással kapcsolatos veszélyforrások azok, amikor a belső komponenseket, adattárakat, és adatfolyamatokat éri támadás. Ezeket a folyamatok sokféleképpen támadhatók, például az implementációs sérülékenységeket kihasználva.
+- Az adattárak kompromittálása esetén hamis adatok helyezhetők el az adatbázisban, pl.: személyes adatok, hozzászólás, CAFF fájl megváltoztatása
+- Adatfolyamok esetében a komponensek közötti kérés/válasz manipulálható pl.: CAFF parser és a rendszer között, autentikáció esetén
 
+Meg kell gátolnunk a tevékenység letagadását is. Ez különösen fontos az adminisztrátorok esetében, akik jelentős károkat képesek okozni a jogosultságaikkal visszaélve. Például jogtalanul törölhetnek felhasználókat, CAFF fájlokat, hozzászólásokat. Ez ugyan úgy érinti az alap felhasználókat is, de náluk kevesebb letagadásból adódó veszély áll fenn.
+
+Információ szivárgással kapcsolatban meg kell előznünk, hogy a támadók hozzáférjenek az adatbázisunkban tárolt adatokhoz (például SQL injection módján), vagy olyan adatokhoz amik a belső működésre utalnak. Figyelnünk kell arra is, hogy a komponensek közötti kommunikáció ne legyen elérhető a támadó számára.
+
+Szolgáltatás megtagadás alapú veszélyforrások azok, amikor a támadó az alkalmazás elérését akadályozza. Ide tartozó abuse case-k például:
+- Támadó megpróbál túlterhelni egy rendszer erőforrást: mint a CPU, RAM, hálózat, háttértár
+- Támadó megpróbál túlterhelni egy komponens pl.: sok kérés küldésével
+
+Jogosultsági szint emelés esetén arra kell felkészülnünk, hogy a felhasználók ne szerezhessenek adminisztrátori jogosultságokat. 
 
 
 ### **Szükséges biztonsági funkcionalitások**
