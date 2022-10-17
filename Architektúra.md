@@ -136,27 +136,27 @@ A funkcionális és biztonsági követelmények meghatározása után elkezdhet�
 
 A rendszerünk több komponensből áll és 11 interfészt nyújt a felhasználók számára:
 
-*Felhasználói fiók létrehozása:* Ezen az interfészen keresztül tudnak a felhasználók saját fiókot regisztrálni maguknak
+* *Felhasználói fiók létrehozása:* Ezen az interfészen keresztül tudnak a felhasználók saját fiókot regisztrálni maguknak
 
-*Felhasználói fiók törlése:* A felhasználók és az adminisztrátorok ezen az interfészen keresztül tudják a felhasználói fiókot törölni
+* *Felhasználói fiók törlése:* A felhasználók és az adminisztrátorok ezen az interfészen keresztül tudják a felhasználói fiókot törölni
 
-*Bejelentkezés:* Ezen az interfészen keresztül tudnak az adminisztrátorok és a felhasználók belépni
+* *Bejelentkezés:* Ezen az interfészen keresztül tudnak az adminisztrátorok és a felhasználók belépni
 
-*Felhasználói adat módosítása*: A felhasználók ezen az interfészen keresztül tudják személyes adataikat módosítani
+* *Felhasználói adat módosítása*: A felhasználók ezen az interfészen keresztül tudják személyes adataikat módosítani
 
-*Felhasználói adat lekérdezése:* Egy-egy felhasználó adatait lehet lekérni ezen az interfészen keresztül
+* *Felhasználói adat lekérdezése:* Egy-egy felhasználó adatait lehet lekérni ezen az interfészen keresztül
 
-*CAFF fájl feltöltése:* Ezen az interfészen keresztül tud a felhasználó CAFF típusú fájlt feltölteni
+* *CAFF fájl feltöltése:* Ezen az interfészen keresztül tud a felhasználó CAFF típusú fájlt feltölteni
 
-*CAFF fájl letöltése:* Ezen az interfészen keresztül tud a felhasználó CAFF típusú fájlt letölteni
+* *CAFF fájl letöltése:* Ezen az interfészen keresztül tud a felhasználó CAFF típusú fájlt letölteni
 
-*CAFF fájl keresés:* Ezen az interfészen keresztül tud a felhasználó CAFF típusú fájlt keresni
+* *CAFF fájl keresés:* Ezen az interfészen keresztül tud a felhasználó CAFF típusú fájlt keresni
 
-*CAFF fájl és hozzászólások megjelenítése:* Ezen az interfészen keresztül tud a felhasználó CAFF típusú fájlt és a hozzájuk tartozó hozzászólásokat megjeleníteni
+* *CAFF fájl és hozzászólások megjelenítése:* Ezen az interfészen keresztül tud a felhasználó CAFF típusú fájlt és a hozzájuk tartozó hozzászólásokat megjeleníteni
 
-*Hozzászólás írása:* Ezen az interfészen keresztül tud a felhasználó hozzászólásokat írni CAFF fájlokhoz
+* *Hozzászólás írása:* Ezen az interfészen keresztül tud a felhasználó hozzászólásokat írni CAFF fájlokhoz
 
-*Hozzászólás törlése:* Ezen az interfészen keresztül tudja a felhasználó a saját hozzászólását törölni
+* *Hozzászólás törlése:* Ezen az interfészen keresztül tudja a felhasználó a saját hozzászólását törölni
 
 
 
