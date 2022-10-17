@@ -308,7 +308,7 @@ A Backend teszteléséhez a Spotbugs eszközt fogjuk igénybe venni. Ez egy stat
 
 ### **Frontend**
 
-Mivel webes alkalmazásról van szó, ezért a funkcióit UI tesztekkel fogjuk ellenőrizni.
+Mivel webes alkalmazásról van szó, ezért a funkcióit UI tesztekkel fogjuk ellenőrizni. Statikus kód analízist a SonarQube segítségével végzünk.
 
 
 
