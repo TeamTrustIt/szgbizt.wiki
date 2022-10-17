@@ -11,7 +11,7 @@ CAFF Parser: C++
 
 | Név                     | Github    |
 | ----------------------- | --------- |
-| Kapui Nikolett          |           |
+| Kapui Nikolett          | nikikapui |
 | Kárpáti Zsófia Viktória | zsof      |
 | Herczku Máté            | mherczku  |
 | Torma Béla              | Keytone14 |
