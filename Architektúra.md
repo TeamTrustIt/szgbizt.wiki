@@ -72,9 +72,8 @@ A webshopot, mint szoftvert, biztonsági követelményeit hat nagy kategóriába
 A threat assesment az assetek és assetekre leselkedő veszélyek azonosításából áll össze. A veszélyek megállapításához a STRIDE keretrendszer nyújt segítséget.
 A felhasználók és adminisztrátorok felhasználói eset diagrammjai kiegészülnek további use-case-ekkel, a biztonsági követelmények kielégítése érdekében:
 
-![3.ábra - Felhasználóhoz köthető Use-case-ek](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra3.PNG)
+![3.ábra - Felhasználóhoz és Adminhoz köthető Use-case-ek](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra3-4.png)
 
-![4.ábra - Adminisztrátorhoz köthető Use-case-ek](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra4.PNG)
 
 
 #### **Assetek azonosítása** 
