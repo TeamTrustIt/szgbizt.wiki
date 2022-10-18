@@ -95,6 +95,7 @@ A leírtak alapján két emberi assetre van szükségünk: a felhasználókra é
 A fenti felhasználó és adminisztrátor use-case diagrammját, és a részletezett asseteket összefoglaló adatfolyam diagramot a következő 5. ábra szemlélteti:
 
 ![4.ábra - A rendszer adatfolyam diagramja](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra4.png)
+
 _4.ábra - A rendszer adatfolyam diagramja_
 
 
@@ -205,6 +206,7 @@ A felhasználói fiók létrehozásának folyamata a 7. ábrán látható. A fel
 
 ![*6.ábra - Szekvencia diagram felhasználói fiók létrehozásáról*]
 (https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra6.png)
+
 _6.ábra - Szekvencia diagram felhasználói fiók létrehozásáról_
 
 
