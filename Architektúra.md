@@ -204,8 +204,7 @@ A rendszer viselkedésének tervezéséhez a use-case-ek alapján készültek el
 
 A felhasználói fiók létrehozásának folyamata a 7. ábrán látható. A felhasználó az adatai megadásával - név, felhasználónév, jelszó, email - elküld egy regisztrálási kérést a felhasználói adatkezelőnek. A felhasználói adatkezelő ellenőrzi, hogy a felhasználó létezik-e már. Ha létezik, “Sikertelen regisztráció” hibát küld vissza, egyébként pedig létrehoz egy új felhasználót, majd sikeresen visszatér “Sikeres regisztráció” üzenettel. Közben a háttérben naplózási munkát végez.
 
-![*6.ábra - Szekvencia diagram felhasználói fiók létrehozásáról*]
-(https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra6.png)
+![*6.ábra - Szekvencia diagram felhasználói fiók létrehozásáról*](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra6.png)
 
 _6.ábra - Szekvencia diagram felhasználói fiók létrehozásáról_
 
