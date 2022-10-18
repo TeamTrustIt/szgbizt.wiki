@@ -28,6 +28,7 @@ A rendszerrel szemben támasztott követelméynek egy részét a feladat kiírá
 
 
 **![1.ábra - UML diagramok - a rendszer felhasználása](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra1.PNG)**
+_1.ábra - UML diagramok - a rendszer felhasználása_
 
 
 
@@ -64,6 +65,7 @@ A webshopot, mint szoftvert, biztonsági követelményeit hat nagy kategóriába
   - Adminisztrátorok tevékenységeit naplózni kell
 
 ![2.ábra - Rendszer és környezete](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra2.PNG)
+_2.ábra - Rendszer és környezete_
 
 
 
@@ -73,7 +75,7 @@ A threat assesment az assetek és assetekre leselkedő veszélyek azonosításá
 A felhasználók és adminisztrátorok felhasználói eset diagrammjai kiegészülnek további use-case-ekkel, a biztonsági követelmények kielégítése érdekében:
 
 ![3.ábra - Felhasználóhoz és Adminhoz köthető Use-case-ek](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra3.png)
-
+_3.ábra - Felhasználóhoz és Adminhoz köthető Use-case-ek_
 
 
 #### **Assetek azonosítása** 
