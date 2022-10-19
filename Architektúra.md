@@ -138,7 +138,7 @@ Jogosultsági szint emelés esetén arra kell felkészülnünk, hogy a felhaszn�
 
 ### **Szükséges biztonsági funkcionalitások**
 
- A biztonsági követelmények kielégítéséhez különböző biztonsági funckionalitásokat tervezünk meg a későbbi implementációhoz.
+A biztonsági követelmények kielégítéséhez különböző biztonsági funckionalitásokat tervezünk meg a későbbi implementációhoz.
 
 A webshop használatához autentikációt kell megvalósítanunk. Mivel a tervezett rendszerrel böngészőn keresztül léphetnek interakcióba a userek, így a jelszó alapú autentikációt válaszottuk.
 
@@ -148,6 +148,16 @@ Az adminisztrátorok tevékenységét nem korlátozzák a biztonsági követelm�
 
 A userek személyes adatait és az autentikációhoz szükséges jelszót védenünk kell a szivárgás és illetéktelen hozzáférés ellen. Ehhez a személyes adatokat titkosítanunk kell tárolás és átvitel során, a jelszavakat pedig biztonságosan kell tárolnunk. A felhasználói fiókok biztonságához a következő jelszó policy-t határoztuk meg: kis és nagybetűket is tartalmazó, legalább 8 karakter hosszú.
 
+### **Fontosabb biztonsági mechanizmusok**
+
+A korábban részletezett támadások elleni védelem érdekében, a webshopot több különböző biztonsági mechanizmussal látjuk el. Ezek többsége a fenti szöveg részekben is megtalálható, de a teljesség kedvéért explicit leírásra kerülnek:
+- Autentikáció, hitelesítés jelszóval
+- Autorizáció, elkülönülő jogosultsági szerepkörök
+- Inputok normalizálása/kanonizálása, filterezése, validálása
+- Outputok neutralizálása, escaping
+- Naplózás
+- Személyes adatok titkosítása, jelszó policy
+- Szervergép biztonságos üzemeltetése, fizikai védelme, vírusvédelme
 
 
 ## **Architektúra tervek**
@@ -351,5 +361,10 @@ Az alkalmazás elkészülésekor penetrációs tesztelést is fogunk végezni a 
 
 Ilyenek lehetnek például: Injection, Autentikációs problémák, Access Control problémák, XSS
 
+## **Coding standards**
 
+Mivel a statikus kódanalízis során a SonarQube-ot használjuk, így az ott definiált alap standardokat használjuk a fejlesztés alatt. A különböző nyelvekhez tartozó standardokról a következő oldalakon található részletes leírás:
+- Java: https://rules.sonarsource.com/java
+- Typescript: https://rules.sonarsource.com/typescript
+- C++: https://rules.sonarsource.com/cpp
 
