@@ -92,7 +92,7 @@ A logikai assetteink alakulása a következő. A távoli rendszer elérés miatt
 
 A leírtak alapján két emberi assetre van szükségünk: a felhasználókra és az adminisztrátorokra.
 
-A fenti felhasználó és adminisztrátor use-case diagrammját, és a részletezett asseteket összefoglaló adatfolyam diagramot a következő 5. ábra szemlélteti:
+A fenti felhasználó és adminisztrátor use-case diagrammját, és a részletezett asseteket összefoglaló adatfolyam diagramot a következő 4. ábra szemlélteti:
 
 ![4.ábra - A rendszer adatfolyam diagramja](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/main/images/abra4.png)
 
