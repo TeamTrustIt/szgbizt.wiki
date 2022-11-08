@@ -5,8 +5,8 @@ A CAFF és CIFF fájlok parse-olásáért felelős komponens C++ nyelven lett me
 ## Third Party könyvtárak
 
 A programban használt third party könyvtárak a következők:
-- [nlohmann/json](https://github.com/nlohmann/json) - .json fájl írása
-- [nothings/stb image writer](https://github.com/nothings/stb) - .jpg fájl írása
+* [nlohmann/json](https://github.com/nlohmann/json) - .json fájl írása
+* [nothings/stb image writer](https://github.com/nothings/stb) - .jpg fájl írása
 
 ## Build és futtatás
 
@@ -65,3 +65,19 @@ A program kimenetként egy .json fájlt ad, ami az alábbi formátumot követi:
         }
     ]
 ```
+Objektumok:
+* credits - A CAFF fájl credits block-jának a frontend számára fontos adatai
+    * date - A CAFF fájlban szereplő dátum adatok
+        * year - év
+        * month - hónap
+        * day - nap
+        * hour - óra
+        * minute - perc
+   * creator - A CAFF fájlban szereplő készítő 
+* CIFFs - A CAFF fájlban szereplő CIFF fájlok  a frontend számára szükséges adatainak listája
+   * caption - A CIFF fájl képaláírása
+   * tags - A CIFF fájlban szereplő tag-ek listája
+   * width - A CIFF fájlban tömörített kép szélessége
+   * height - A CIFF fájlban tömörített kép magasság
+   * duration - A CIFF fájlban tömörített kép időtartama az animációban
+   * image - A CIFF fájlban tömörített kép elérési útja
