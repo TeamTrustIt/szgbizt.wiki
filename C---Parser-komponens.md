@@ -12,7 +12,7 @@ A programban használt third party könyvtárak a következők:
 
 ### A program buildelése
 
-A program buildeléséhez g++ compilert és Unix Makefile-t használunk. A caff_parser könyvtárban állva a ```make``` vagy ```make caff_parser``` parancs kiadásával buildelhető a program, mely a "caff_parser.exe" bináris futtatható állományt generálja le.
+A program buildeléséhez g++ compilert és Unix Makefile-t használunk. A caff_parser könyvtárban állva a ```make``` vagy ```make caff_parser``` parancs kiadásával buildelhető a program, mely a ```caff_parser.exe``` bináris futtatható állományt generálja le.
 
 ### A program futtatása
 
