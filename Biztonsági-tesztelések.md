@@ -1,1 +1,1 @@
-# Natív komponens
+# CPP Parser komponens
