@@ -1,1 +1,1 @@
-TODO
+# Natív komponens
