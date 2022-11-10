@@ -30,10 +30,11 @@ A futtatást a scripttel végeztük és 15 óra 11 perc 32 másodpercig hagytuk 
 Eredményként azt kaptuk, hogy egy alkalommal fagyott le az alkalmazásunk, amit reprodukálva láthattuk is, hogy végtelen ciklusba kerülünk. Ez a hiba végül javításra került.
 
 ## Valgrind
+
 ### Előkészületek
 Ennek az eszköznek a használatánál nem voltak szükségesek különösebb előkészületek. A gyakorlathoz kiadott virtuális gépen már feltelepített szoftvert használtuk. 
 
-## Eredmények
+### Eredmények
 Az első futtatás során az alábbi kimenetet kaptuk:
 <img width="978" alt="valgrind1" src="https://user-images.githubusercontent.com/61835324/201147644-ae0e43bd-354b-4c60-9a05-5343847f6d63.png">
 
