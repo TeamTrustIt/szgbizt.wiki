@@ -25,6 +25,7 @@ A `@@` karakterek hozzáfűzése amiatt volt szükséges, mivel bemenetként fá
 
 ### Eredmények
 A futtatást a scripttel végeztük és 15 óra 11 perc 32 másodpercig hagytuk futni a széleskörűbb fuzzolás érdekében:
+
 ![AFL-fuzzer](https://user-images.githubusercontent.com/61835324/201143505-d1578f78-ab0a-4713-8f16-e333d7467c8a.png)
 
 Eredményként azt kaptuk, hogy egy alkalommal fagyott le az alkalmazásunk, amit reprodukálva láthattuk is, hogy végtelen ciklusba kerülünk. Ez a hiba végül javításra került.
@@ -36,9 +37,11 @@ Ennek az eszköznek a használatánál nem voltak szükségesek különösebb el
 
 ### Eredmények
 Az első futtatás során az alábbi kimenetet kaptuk:
+
 <img width="978" alt="valgrind1" src="https://user-images.githubusercontent.com/61835324/201147644-ae0e43bd-354b-4c60-9a05-5343847f6d63.png">
 
 Ebből látszódott, hogy még vannak memóriaszivárgások a kódunkban.
 
 Alapos átnézés után ezek a hibák javítva lettek. Ezután újra futtatva az alkalmazást már látszik, hogy nincs további memóriaszivárgás a kódunkban:
+
 <img width="948" alt="valgrind2" src="https://user-images.githubusercontent.com/61835324/201148487-d7b1ba39-7723-4136-83ea-0aaad8193eb9.png">
