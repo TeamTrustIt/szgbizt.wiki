@@ -25,5 +25,5 @@ A `@@` karakterek hozzáfűzése amiatt volt szükséges, mivel bemenetként fá
 
 ### Eredmények
 A futtatást a scripttel végeztük és 15 óra 11 perc 32 másodpercig hagytuk futni a széleskörűbb fuzzolás érdekében:
-![AFL fuzzer](https://raw.githubusercontent.com/TeamTrustIt/szgbizt/blob/main/images/Képernyőfotó%202022-11-08%20-%2016.15.39.png)
+![AFL-fuzzer](https://user-images.githubusercontent.com/61835324/201143505-d1578f78-ab0a-4713-8f16-e333d7467c8a.png)
 
