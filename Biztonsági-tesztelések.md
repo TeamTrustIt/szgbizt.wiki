@@ -9,7 +9,7 @@ Az eszköz konfigurációjában változtatásokat kellett eszközölni, mivel az
 A kódon is változtatni kellett annak érdekében, hogy tudjuk fuzzolni az AFL-lel. Az eszköz csak 1 bemenetet tud kezelni, azonban nekünk 2 volt, így az output fájl értékének egy statikus értéket adtunk meg. Továbbá a `Makefile`-ban a `g++` lecserélésre került az `afl-clang++`-ra, hogy működjön az eszközünkkel.
 
 Az utolsó lépés pedig egy script készítése volt a könnyebb futtatás érdekében:
-```
+```bash
 #!/bin/sh
 
 # configure core dump notifications
