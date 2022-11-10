@@ -2,3 +2,17 @@
 A biztonsági teszteléshez két eszközt használtunk. Először fuzzolást végeztünk az AFL fuzzer használatával, melynek a célja, hogy le tudjunk ellenőrizni, hogy hogyan viselkedik az alkalmazásunk nem várt bemenetekre. Ezek után pedig memóriaszivárgással kapcsolatos teszteléseket hajtottunk végre a Valgrind eszköz segítségével.
 
 ## AFL fuzzer
+
+### Előkészületek
+Az eszköz konfigurációjában változtatásokat kellett eszközölni, mivel az eredeti beállítások szerint csak 1MB-s bemeneteket tudott kezelni, azonban nekünk ennél nagyon CAFF fájljaink voltak. Ehhez a `config.h` fájl `MAX_FILE` attribútumát kellett beállítani. Értékként végül 9 MB-t adtunk meg, mivel ez minden bemenetünket kezelni tudta. 
+
+A kódon is változtatni kellett annak érdekében, hogy tudjuk fuzzolni az AFL-lel. Az eszköz csak 1 bemenetet tud kezelni, azonban nekünk 2 volt, így az output fájl értékének egy statikus értéket adtunk meg. Továbbá a `Makefile`-ban a `g++` lecserélésre került az `afl-clang++`-ra, hogy működjön az eszközünkkel.
+
+Az utolsó lépés pedig egy script készítése volt a könnyebb futtatás érdekében:
+#!/bin/sh
+# configure core dump notifications
+echo core | sudo tee -a /proc/sys/kernel/core_pattern
+# compile the code
+make all
+# fuzz it with afl
+afl-fuzz -i test_files -o results ./caff_parser.exe @@
