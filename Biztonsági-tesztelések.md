@@ -27,3 +27,4 @@ A `@@` karakterek hozzáfűzése amiatt volt szükséges, mivel bemenetként fá
 A futtatást a scripttel végeztük és 15 óra 11 perc 32 másodpercig hagytuk futni a széleskörűbb fuzzolás érdekében:
 ![AFL-fuzzer](https://user-images.githubusercontent.com/61835324/201143505-d1578f78-ab0a-4713-8f16-e333d7467c8a.png)
 
+Eredményként azt kaptuk, hogy egy alkalommal fagyott le az alkalmazásunk, amit reprodukálva láthattuk is, hogy végtelen ciklusba kerülünk. Ez a hiba végül javításra került.
