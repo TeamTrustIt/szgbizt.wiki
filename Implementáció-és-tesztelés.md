@@ -1,0 +1,183 @@
+# Dokumentáció
+
+## A rendszer felépítése és felhasznált technológiák
+
+A projektünk egy webes alkalmazás, a felhasználók a böngészőt használva érhetik el a klienst, amely Angular (Typescript) frontend keretrendszerrel került megvalósításra. A kliens a backend által kínált Rest API interfészen kommunikál a szerverrel. A kliens kéréseit a backend feldolgozza és visszaad JSON formájú üzeneteket, melyeket a kliens megjelenít a felhasználónak. A szerver a felhasználó adatait és a CAFF fájlhoz tartozó metaadatokat tárolja. A backend Java Spring technológiával készült, a CAFF fájlfeldolgozás pedig C++ nyelven történik.
+
+## Fontosabb funkciók - tervezett kinézet
+
+#### Funkcionális követelmények:
+
+- Felhasználóknak kell tudni regisztrálni és belépni
+- Felhasználóknak kell tudni CAFF fájlt feltölteni, letölteni, keresni
+- Felhasználóknak kell tudni CAFF fájlhoz megjegyzést hozzáfűzni
+- Felhasználó tudja a saját felhasználói adatait módosítani
+- Felhasználó tudja a fiókját törölni
+- A rendszerben legyen adminisztrátor felhasználó, aki tud adatokat törölni (CAFF fájlokat, megjegyzéseket)
+- Az adminisztrátor be tud lépni
+- Az adminisztrátor törölhet felhasználót
+
+#### Wireframek és tényleges megvalósítás
+
+##### Regisztráció 
+
+A felhasználó egy egyedi felhasználónévvel, email címmel és jelszó megadásával regisztrálhat. Minden mező kitöltése kötelező, különben az oldal üzenetet dob fel.
+
+
+
+##### Bejelentkezés:
+
+A felhasználó a korábban regisztrált email címmel és jelszóval tud belépni. Minden mező kitöltése kötelező, különben az oldal üzenetet dob fel.
+
+
+
+##### Kezdőképernyő:
+
+Itt található az összes felhasználók által feltöltött CAFF objektum. Lehetőség van keresni a CAFF-ok között, illetve rákattintva adott CAFF-ra, átnavigál az oldal a részletes nézetére.
+
+
+
+##### Részletes nézet:
+
+Itt található adott CAFF minden adata, vagyis hogy ki töltötte fel, mikor, és milyen leírást adott hozzá. A Kép mellett komment hozzáadására is lehetőség van. A felhasználó a saját kommentjét törölni is tudja. Admin jogosultságú felhasználó bárki CAFF-ját és hozzászólását tudja törölni ezen a nézeten.
+
+
+
+##### Felhasználói fiók:
+
+A felhasználó át tud navigálni a saját fiókjának beállításaihoz, ahol tudja módosítani felhasználó nevét (amennyiben továbbra is egy még nem regisztrált nevet ad meg), email címét és jelszavát. Lehetősége van törölni is az egész felhasználói fiókját. Ezen az oldalon látható még a felhasználó által feltöltött CAFF-ok, itt van lehetősége törölni ezeket, illetve újat feltölteni. Törléskor az oldal rákérdez, hogy valóban törölni szeretné-e.
+
+
+
+##### CAFF feltöltés:
+
+A felhasználó a saját gépéről ki tud választani egy CAFF fájlt, amit fel szeretne tölteni, tovább meg kell adnia kötelezően egy nevet és egy leírást is hozzá. 
+
+
+
+##### Felhasználók törlése:
+
+Admin jogosultságú felhasználónak lehetősége van bármelyik felhasználót törölnie, ehhez egy külön oldalt biztosítunk, ahol az összes regisztrált felhasználó megjelenik egy listában. Mindegyik mellett megjelenik egy törlés gomb, amire rákattintva, törlődik a felhasználó.
+
+
+
+## Szerver
+
+#### Szerver felépítése:???
+
+A backendünk Java Spring Boot technológiával készült. Az adatok perzisztens tárolásához PostgreSql-t használtunk. A felhasználók és CAFF fájlok + kommentek tárolására külön (adatbázist)??? hoztunk létre.
+Külön kontroller osztályok vannak a felhasználók, admin feladatok, illetve CAFF fájlok és kommentek kezelésére is. A kliens-szerver közti adatátvitelhez külön Request, Response és DTO osztályokat vezettünk be, a hatékonyabb működés miatt, tehát hogy ne kérjünk le sokszor szükségtelen adatokat is adott feladat működésénél. 
+
+##### Végpontok:
+
+- Bejelentkezés/regisztráció:
+  -  POST		 /login    		
+  -  POST		 /registration
+  -  POST         /logout
+
+- User:
+  - GET  		  /users/{userId}  	
+  - PUT	        /users/{userId}  	
+  - DELETE  	/users/{userId}		
+
+
+- CAFF data:
+
+  - GET  	  	/caff-data    			
+  - GET  		  /caff-data/{caffDataId}/caff
+  - POST		  /caff-data			
+  - DELETE	  /caff-data/{caffDataId}		
+
+- Comment data:
+
+  - POST 		/comments/{caffId}	
+  - DELETE 	/comments/{commentId}	
+		
+- Admin:
+
+  - GET			/admin/users			
+  - DELETE     /admin/users/{userId}   		
+  - DELETE	 /admin/caff-data/{caffDataId}		
+  - DELETE	 /admin/comments/{commentId}	
+    
+
+##### Swagger:
+
+A szerverről egy Swagger HTML oldal is készült, ami tartalmazza a végpontokat és adatmodelleket is a könnyebb átláthatóság kedvéért. Ezen a linken érthető el a teljes nézet:
+
+[Kép]
+
+
+
+
+##### Entitások a backenden:
+
+##### 	![image-20221127205531736](C:\Users\zsofi\AppData\Roaming\Typora\typora-user-images\image-20221127205531736.png)
+
+
+
+##### DTO-k:
+
+![image-20221127205550994](C:\Users\zsofi\AppData\Roaming\Typora\typora-user-images\image-20221127205550994.png)
+
+##### Requests:
+
+![image-20221127205620808](C:\Users\zsofi\AppData\Roaming\Typora\typora-user-images\image-20221127205620808.png)
+
+#### Szerver biztonsága:
+
+A szerver az CIA és  az AAA biztonsági követelményeinek megfelel:
+
+- Bizalmasság:
+
+  - A jelszó tárolása titkosítva történik, tehát még admin jogosultságú felhasználó sem férhet hozzá. ??
+  - Személyes adatok???
+
+- Integritás: 
+
+  Belépéskor a szerver visszaad egy JWT tokent, ami felhasználóhoz kötött és tartalmazza, hogy admin jogosultságú a felhasználó vagy sem, tehát a következő biztonsági funkcionalitásokat szolgálja ki: ??
+
+  - A felhasználók csak saját adataikat módosíthatják belépés után
+  - Felhasználók csak a saját fiókjukat törölhetik belépés után
+  - Az adminisztrátorok minden felhasználó hozzászólását, törölhetik
+  - Az adminisztrátorok minden felhasználó CAFF fájlját törölhetik
+  - Az adminisztrátorok törölhetnek felhasználókat
+  - Csak CAFF típusú fájlt lehet feltölteni
+
+- Elérhetőség:
+
+  - Felhasználók internet kapcsolattal (és még??) bármikor el tudják érni az oldalt, ezáltal CAFF fájlt feltölteni/letölteni is tud, keresni ezek között, illetve hozzászólást írni, adataikat módosítani
+  - Adminisztrátorok bármikor tudnak az oldalon módosításokat végezni
+
+- Autentikáció:
+
+  - A felhasználók csak bejelentkezés után használhatják a webshopot
+  - Felhasználói fiókot minden felhasználó magának tud létrehozni
+
+- Authorizáció:
+
+  - A felhasználó törlése szerepkörhöz között - csak saját magát tudja törölni a felhasználó, illetve adminisztrátor bárkit
+  - Más felhasználók CAFF fájljainak és megjegyzéseinek törlése admin szerepkörhöz kötött
+
+- Auditálás:
+
+  - Felhasználók tevékenységei napló fájlba vannak elmentve
+  - Adminisztrátorok tevékenységei napló fájlba vannak elmentve
+
+- Egyéb (ezek hova tartoznak????)
+
+  - A belépéskor visszakapott JWT token-nek lejárati ideje van, ennek lejárta után az oldal kijelentkezteti a felhasználót.
+  - Basic auth???
+  - Nem elég erős a jelszó - google feature???
+  - Kétféle jogosultság: felhasználó és adminisztrátor, különböző jogosultsági körrel
+  - Egyedi felhasználónév - jelszó párossal lehet csak regisztrálni, ezzel garantálva, hogy ???
+  - Email cím formájának validálása ??
+  - Guard??-hogyan lépünk tovább (frontend)???
+  - Kötelező mezők kitöltésénél az oldal jelez, ha nem történt meg a kitöltés
+
+### Valami támadómodell cucc?? - architektúrában volt
+
+## Tesztelés
+
+## Oldal elérése??
+
