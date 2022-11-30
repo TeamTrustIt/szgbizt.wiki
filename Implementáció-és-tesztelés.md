@@ -1,5 +1,3 @@
-# Dokumentáció
-
 ## A rendszer felépítése és felhasznált technológiák
 
 A projektünk egy webes alkalmazás, a felhasználók a böngészőt használva érhetik el a klienst, amely Angular (Typescript) frontend keretrendszerrel került megvalósításra. A kliens a backend által kínált Rest API interfészen kommunikál a szerverrel. A kliens kéréseit a backend feldolgozza és visszaad JSON formájú üzeneteket, melyeket a kliens megjelenít a felhasználónak. A szerver a felhasználó adatait és a CAFF fájlhoz tartozó metaadatokat tárolja. A backend Java Spring technológiával készült, a CAFF fájlfeldolgozás pedig C++ nyelven történik.
