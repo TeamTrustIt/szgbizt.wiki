@@ -1,6 +1,8 @@
+# Dokumentáció
+
 ## A rendszer felépítése és felhasznált technológiák
 
-A projektünk egy webes alkalmazás, a felhasználók a böngészőt használva érhetik el a klienst, amely Angular (Typescript) frontend keretrendszerrel került megvalósításra. A kliens a backend által kínált Rest API interfészen kommunikál a szerverrel. A kliens kéréseit a backend feldolgozza és visszaad JSON formájú üzeneteket, melyeket a kliens megjelenít a felhasználónak. A szerver a felhasználó adatait és a CAFF fájlhoz tartozó metaadatokat tárolja. A backend Java Spring technológiával készült, a CAFF fájlfeldolgozás pedig C++ nyelven történik.
+A projektünk egy webes alkalmazás, a felhasználók a böngészőt használva érhetik el a klienst, amely Angular (Typescript) frontend keretrendszerrel került megvalósításra. A kliens a backend által kínált Rest API interfészen kommunikál a szerverrel. A kliens kéréseit a backend feldolgozza és visszaad JSON formájú üzeneteket, melyeket a kliens megjelenít a felhasználóknak. A szerver a felhasználók adatait és a CAFF fájlhoz tartozó metaadatokat tárolja. A backend Java Spring technológiával készült, a CAFF fájlfeldolgozás pedig C++ nyelven történik.
 
 ## Fontosabb funkciók - tervezett kinézet
 
@@ -19,13 +21,15 @@ A projektünk egy webes alkalmazás, a felhasználók a böngészőt használva 
 
 ##### Regisztráció 
 
-A felhasználó egy egyedi felhasználónévvel, email címmel és jelszó megadásával regisztrálhat. Minden mező kitöltése kötelező, különben az oldal üzenetet dob fel.
+A felhasználó egy egyedi felhasználónévvel, email címmel és jelszó megadásával regisztrálhat. Minden mező kitöltése kötelező, különben az oldal üzenetet dob fel. 
+Figyelmeztető üzenetet kapunk akkor is, ha a 2 jelszó nem egyezik, ha nem valid email címet adunk meg, vagy ha olyan felhasználó névvel regisztrálnánk, ami már létezik. 
+Ha minden mező rendben van, akkor a regisztráció sikeres, átnavigál minket az oldal a bejelentkeztető felületre.
 
 
 
 ##### Bejelentkezés:
 
-A felhasználó a korábban regisztrált email címmel és jelszóval tud belépni. Minden mező kitöltése kötelező, különben az oldal üzenetet dob fel.
+A felhasználó a korábban regisztrált felhasználónévvel és jelszóval tud belépni. Szintén minden mező kitöltése kötelező, különben az oldal üzenetet dob fel. Ha nem megfelelő adatokat adunk meg, az oldal figyelmeztet minket, és nem enged belépni. Sikeres bejelentkezés után a kezdőoldalra navigál minket az alkalmazás.
 
 
 
@@ -37,33 +41,40 @@ Itt található az összes felhasználók által feltöltött CAFF objektum. Leh
 
 ##### Részletes nézet:
 
-Itt található adott CAFF minden adata, vagyis hogy ki töltötte fel, mikor, és milyen leírást adott hozzá. A Kép mellett komment hozzáadására is lehetőség van. A felhasználó a saját kommentjét törölni is tudja. Admin jogosultságú felhasználó bárki CAFF-ját és hozzászólását tudja törölni ezen a nézeten.
+Itt található az adott CAFF minden adata, vagyis hogy ki töltötte fel, mikor, milyen leírást adott hozzá és hogy mennyibe kerül. A kép mellett komment hozzáadására is lehetőség van. A felhasználó a saját kommentjét törölni is tudja bármelyik CAFF-nál. 
+Admin jogosultságú felhasználó bárki CAFF-ját és hozzászólását is tudja törölni ezen a nézeten.
+Itt van lehetőség a CAFF-ot megvenni is, a vásárlás gombra rákattintva az oldal megkérdezi, hogy biztos le akarjuk-e tölteni, ha igen, akkor feldobja, hogy melyik mappába szeretnénk az eszközünkre elmenteni.
 
 
 
 ##### Felhasználói fiók:
 
-A felhasználó át tud navigálni a saját fiókjának beállításaihoz, ahol tudja módosítani felhasználó nevét (amennyiben továbbra is egy még nem regisztrált nevet ad meg), email címét és jelszavát. Lehetősége van törölni is az egész felhasználói fiókját. Ezen az oldalon látható még a felhasználó által feltöltött CAFF-ok, itt van lehetősége törölni ezeket, illetve újat feltölteni. Törléskor az oldal rákérdez, hogy valóban törölni szeretné-e.
+A felhasználó át tud navigálni a saját fiókjának beállításaihoz, ahol tudja módosítani a felhasználó nevét (amennyiben továbbra is egy még nem regisztrált nevet ad meg, különben az oldal jelez), email címét és jelszavát. 
+A jelszó módosításához meg kell adni a jelenlegi jelszavunkat, ezáltal az oldal biztosítja, hogy más ne tudja módosítani azt. 
+Lehetőség van törölni is az egész felhasználói fiókot, ilyenkor a weboldal rákérdez, hogy biztos szeretnénk-e megtenni.
+Ezen az oldalon látható még a felhasználó által feltöltött CAFF-ok, itt van lehetősége törölnie ezeket, illetve újat feltölteni. Törléskor az oldal rákérdez, hogy valóban törölni szeretné-e.
 
 
 
 ##### CAFF feltöltés:
 
-A felhasználó a saját gépéről ki tud választani egy CAFF fájlt, amit fel szeretne tölteni, tovább meg kell adnia kötelezően egy nevet és egy leírást is hozzá. 
+A felhasználó a saját gépéről ki tud választani egy CAFF fájlt, amit fel szeretne tölteni, továbbá meg kell adnia kötelezően egy nevet és egy leírást is hozzá. 
 
 
 
 ##### Felhasználók törlése:
 
-Admin jogosultságú felhasználónak lehetősége van bármelyik felhasználót törölnie, ehhez egy külön oldalt biztosítunk, ahol az összes regisztrált felhasználó megjelenik egy listában. Mindegyik mellett megjelenik egy törlés gomb, amire rákattintva, törlődik a felhasználó.
+Admin jogosultságú felhasználónak lehetősége van bármelyik felhasználót törölnie, ehhez egy külön oldalt biztosítunk, ahol az összes regisztrált felhasználó megjelenik egy listában. Mindegyik mellett megjelenik egy törlés gomb, amire rákattintva, törlődik az adott felhasználó.
 
 
+
+##### Üzenetek az oldaltól:
 
 ## Szerver
 
 #### Szerver felépítése:???
 
-A backendünk Java Spring Boot technológiával készült. Az adatok perzisztens tárolásához PostgreSql-t használtunk. A felhasználók és CAFF fájlok + kommentek tárolására külön (adatbázist)??? hoztunk létre.
+A backendünk Java Spring Boot technológiával készült. Az adatok perzisztens tárolásához PostgreSql-t használunk. Két adatbázist hoztunk létre, az egyik a security, a másik a shop. A security felelős az alkalmazás biztonsággal kapcsolatos folyamataiért, míg a shop a vásárlási folyamatokért.
 Külön kontroller osztályok vannak a felhasználók, admin feladatok, illetve CAFF fájlok és kommentek kezelésére is. A kliens-szerver közti adatátvitelhez külön Request, Response és DTO osztályokat vezettünk be, a hatékonyabb működés miatt, tehát hogy ne kérjünk le sokszor szükségtelen adatokat is adott feladat működésénél. 
 
 ##### Végpontok:
@@ -72,7 +83,6 @@ Külön kontroller osztályok vannak a felhasználók, admin feladatok, illetve 
   -  POST		 /login    		
   -  POST		 /registration
   -  POST         /logout
-
 - User:
   - GET  		  /users/{userId}  	
   - PUT	        /users/{userId}  	
@@ -82,26 +92,34 @@ Külön kontroller osztályok vannak a felhasználók, admin feladatok, illetve 
 - CAFF data:
 
   - GET  	  	/caff-data    			
+
   - GET  		  /caff-data/{caffDataId}/caff
+
   - POST		  /caff-data			
+
   - DELETE	  /caff-data/{caffDataId}		
 
 - Comment data:
 
   - POST 		/comments/{caffId}	
-  - DELETE 	/comments/{commentId}	
-		
+
+  - DELETE 	/comments/{commentId}			
+
 - Admin:
 
   - GET			/admin/users			
+
   - DELETE     /admin/users/{userId}   		
+
   - DELETE	 /admin/caff-data/{caffDataId}		
+
   - DELETE	 /admin/comments/{commentId}	
+
     
 
 ##### Swagger:
 
-A szerverről egy Swagger HTML oldal is készült, ami tartalmazza a végpontokat és adatmodelleket is a könnyebb átláthatóság kedvéért. Ezen a linken érthető el a teljes nézet:
+A szerverről egy Swagger HTML oldal is készült, ami tartalmazza a végpontokat és adatmodelleket is a könnyebb átláthatóság kedvéért. Ezen a linken érthető el a teljes nézet: link
 
 [Kép]
 
@@ -124,7 +142,7 @@ A szerverről egy Swagger HTML oldal is készült, ami tartalmazza a végpontoka
 
 #### Szerver biztonsága:
 
-A szerver az CIA és  az AAA biztonsági követelményeinek megfelel:
+A szerver a CIA és az AAA biztonsági követelményeinek megfelel:
 
 - Bizalmasság:
 
@@ -144,7 +162,7 @@ A szerver az CIA és  az AAA biztonsági követelményeinek megfelel:
 
 - Elérhetőség:
 
-  - Felhasználók internet kapcsolattal (és még??) bármikor el tudják érni az oldalt, ezáltal CAFF fájlt feltölteni/letölteni is tud, keresni ezek között, illetve hozzászólást írni, adataikat módosítani
+  - Felhasználók internet kapcsolattal el tudják érni az oldalt, ezáltal CAFF fájlt feltölteni/letölteni is tud, keresni ezek között, illetve hozzászólást írni, adataikat módosítani
   - Adminisztrátorok bármikor tudnak az oldalon módosításokat végezni
 
 - Autentikáció:
@@ -157,7 +175,7 @@ A szerver az CIA és  az AAA biztonsági követelményeinek megfelel:
   - A felhasználó törlése szerepkörhöz között - csak saját magát tudja törölni a felhasználó, illetve adminisztrátor bárkit
   - Más felhasználók CAFF fájljainak és megjegyzéseinek törlése admin szerepkörhöz kötött
 
-- Auditálás:
+- Auditálás: 
 
   - Felhasználók tevékenységei napló fájlba vannak elmentve
   - Adminisztrátorok tevékenységei napló fájlba vannak elmentve
@@ -170,12 +188,45 @@ A szerver az CIA és  az AAA biztonsági követelményeinek megfelel:
   - Kétféle jogosultság: felhasználó és adminisztrátor, különböző jogosultsági körrel
   - Egyedi felhasználónév - jelszó párossal lehet csak regisztrálni, ezzel garantálva, hogy ???
   - Email cím formájának validálása ??
-  - Guard??-hogyan lépünk tovább (frontend)???
   - Kötelező mezők kitöltésénél az oldal jelez, ha nem történt meg a kitöltés
+  - rootok védelme, auth guard, admin guard
 
 ### Valami támadómodell cucc?? - architektúrában volt
 
 ## Tesztelés
 
-## Oldal elérése??
+## Oldal elérése
 
+### Frontend
+
+A projekt [[Angular CLI](https://github.com/angular/angular-cli)](https://github.com/angular/angular-cli) 13.3.7 verzióval lett generálva.
+
+#### Fejlesztői szerver
+
+Futtatni kell az `ng serve` parancsot a fejlesztői kiszolgálóhoz??. Ezután a `http://localhost:4200/` címre navigálva megjelenik a webalkalmazás. Az webalkalmazás automatikusan újratöltődik, ha módosítjuk valamelyik fájlt.
+
+#### Code scaffolding
+
+Futtassuk az `ng generate component component-name` parancsot, ha új komponenst szeretnénk generálni. Szintén használhatjuk az `ng generate directive|pipe|service|class|guard|interface|enum|module` parancsot is.
+
+#### Build
+
+Futtassuk az `ng build` parancsot az alkalmazás build-eléséhez. The build artifacts a `dist/` könyvtárban lesznek tárolva. ??
+
+#### Further help
+
+Ha további segítség kell az Angular CLI-al kapcsolatban, használjuk a  `ng help` parancsot, vagy keressük fel a következő oldalt: Angular CLI Overview and Command Reference](https://angular.io/cli).
+
+### Backend
+
+#### Parser
+
+Az alkalmazás alapértelmezetten tartalmazza a parsert, de a futtatásához szükség van a következőre: **GNU C++ Compiler** *(G++)*.
+
+*Comment: Ha nem fut, próbáljuk meg újratelepíteni a parsert.ez akkor fordulhat elő, ha a jelenleg használt processzortól eltérő típusú processzorra épült.*
+
+#### Adatbázis
+
+1. Hozzon létre két adatbázist, az egyik a **security**, a másik a **shop**. A **security** felelős az alkalmazás biztonsággal kapcsolatos folyamataiért, míg a **shop** a vásárlási folyamatokért.
+2. Módosítsa az adatbázis-kapcsolatok tulajdonságaihoz szükséges attribútumokat az **application.properties** fájlban, ha szükséges.
+3. Futtassa a **create_table.sql** fájl parancsfájljait az egyes adatbázisokhoz az alkalmazás futtatásához szükséges táblák létrehozásához.
