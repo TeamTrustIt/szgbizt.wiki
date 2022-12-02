@@ -113,40 +113,31 @@ Külön kontroller osztályok vannak a felhasználók, admin feladatok, illetve 
   -  POST		 /login    		
   -  POST		 /registration
   -  POST         /logout
+
 - User:
   - GET  		  /users/{userId}  		
   - DELETE  	/users/{userId}	
   - DELETE      /comments/{commentId}
   - DELETE     /caff-data/{caffDataId}	
 
-
 - CAFF data:
-
-
   - GET            /caff-data 
   - GET  	  	/caff-data /{caffDataId}  			
   - GET  		  /caff-data/{caffDataId}/caff
   - POST		  /caff-data			
   - DELETE	  /caff-data/{caffDataId}		
   - GET            /images/{filename}
-
   - POST 		/caff-data/{caffDataId}/comments		
   - PATCH      /users/{userId}/password
   - PATCH      /users/{userId}/profile	
 
 - Admin:
-
   - GET			/admin/users	
-
   - GET			/admin/users/{userId}		
-
   - DELETE     /admin/users/{userId}   		
-
   - DELETE	 /admin/caff-data/{caffDataId}		
-
   - DELETE	 /admin/comments/{commentId}	
-
-    
+ 
 
 ##### Swagger:
 
@@ -156,16 +147,21 @@ A szerverről egy Swagger HTML oldal is készült, ami tartalmazza a végpontoka
 
 
 
-
 ##### Entitások a backenden:
+
+![image](https://user-images.githubusercontent.com/61664782/205376386-22ceef0a-4aaf-4d70-8706-065e295a5405.png)
 
 
 
 ##### DTO-k:
 
+![image](https://user-images.githubusercontent.com/61664782/205376428-6362116d-c471-430a-ab76-28d223a7b706.png)
+
 
 
 ##### Requests:
+
+![image](https://user-images.githubusercontent.com/61664782/205376461-61477bbf-b5fa-4b35-9f40-14beb8969bfb.png)
 
 
 
@@ -255,7 +251,7 @@ Futtatni kell az `ng serve` parancsot a fejlesztői kiszolgálóhoz. Ezután a `
 
 Az alkalmazás alapértelmezetten tartalmazza a parsert, de a futtatásához szükség van a következőre: **GNU C++ Compiler** *(G++)*.
 
-*Comment: Ha nem fut, próbáljuk meg újratelepíteni a parsert.ez akkor fordulhat elő, ha a jelenleg használt processzortól eltérő típusú processzorra épült.*
+*Comment: Ha nem fut, próbáljuk meg újratelepíteni a parsert. Ez akkor fordulhat elő, ha a jelenleg használt processzortól eltérő típusú processzorra épült.*
 
 #### Adatbázis
 
