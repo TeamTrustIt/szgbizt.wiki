@@ -15,7 +15,7 @@ A projektünk egy webes alkalmazás, a felhasználók a böngészőt használva 
 - Az adminisztrátor be tud lépni
 - Az adminisztrátor törölhet felhasználót
 
-#### Megvalósítás
+### Megvalósítás
 
 ##### Regisztráció 
 
@@ -114,11 +114,13 @@ Külön kontroller osztályok vannak a felhasználók, admin feladatok, illetve 
   -  POST		 /registration
   -  POST         /logout
 
+
 - User:
   - GET  		  /users/{userId}  		
   - DELETE  	/users/{userId}	
   - DELETE      /comments/{commentId}
   - DELETE     /caff-data/{caffDataId}	
+
 
 - CAFF data:
   - GET            /caff-data 
@@ -130,6 +132,7 @@ Külön kontroller osztályok vannak a felhasználók, admin feladatok, illetve 
   - POST 		/caff-data/{caffDataId}/comments		
   - PATCH      /users/{userId}/password
   - PATCH      /users/{userId}/profile	
+
 
 - Admin:
   - GET			/admin/users	
