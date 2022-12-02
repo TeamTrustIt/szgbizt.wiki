@@ -38,6 +38,9 @@ A felhasználó a korábban regisztrált felhasználónévvel és jelszóval tud
 
 Itt található az összes felhasználók által feltöltött CAFF objektum. Lehetőség van keresni a CAFF-ok között, illetve rákattintva adott CAFF-ra, átnavigál az oldal a részletes nézetére.
 
+![image](https://user-images.githubusercontent.com/61664782/205374059-3b86397e-0af3-4a61-beeb-bb1740ac3904.png)
+
+
 
 
 ##### Részletes nézet:
