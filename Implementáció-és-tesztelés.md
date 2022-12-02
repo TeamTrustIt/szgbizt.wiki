@@ -82,14 +82,22 @@ Admin jogosultságú felhasználónak lehetősége van bármelyik felhasználót
 
 ##### Üzenetek az oldaltól:
 
-![image](https://user-images.githubusercontent.com/61664782/205373282-51561267-c75b-4102-9457-b9d0ba49c861.png)
 ![image](https://user-images.githubusercontent.com/61664782/205373345-07bc29cd-dec8-4bf6-963d-61dd02e396f2.png)
+
 ![image](https://user-images.githubusercontent.com/61664782/205373417-1adb4a3f-c75a-488f-84a3-d944f529e8ec.png)
+
 ![image](https://user-images.githubusercontent.com/61664782/205373446-f7c7b1cf-5ba5-40a8-8427-1b7ca8761dec.png)
-![image](https://user-images.githubusercontent.com/61664782/205373534-c4b576b0-bf90-4553-aa5d-ba990ceeeb13.png)
-![image](https://user-images.githubusercontent.com/61664782/205373625-297a88e0-3c16-4bc6-b80f-946169f60c86.png)
+
 ![image](https://user-images.githubusercontent.com/61664782/205373712-c78d7988-7fb4-43ef-a8d1-f9cd2fbedc2c.png)
+
+![image](https://user-images.githubusercontent.com/61664782/205373625-297a88e0-3c16-4bc6-b80f-946169f60c86.png)
+
+![image](https://user-images.githubusercontent.com/61664782/205373282-51561267-c75b-4102-9457-b9d0ba49c861.png)
+
+![image](https://user-images.githubusercontent.com/61664782/205373534-c4b576b0-bf90-4553-aa5d-ba990ceeeb13.png)
+
 ![image](https://user-images.githubusercontent.com/61664782/205373729-057bafdf-cf25-4c0c-b629-31feed6bd4f7.png)
+
 
 
 ## Szerver
@@ -142,9 +150,9 @@ Külön kontroller osztályok vannak a felhasználók, admin feladatok, illetve 
 
 ##### Swagger:
 
-A szerverről egy Swagger HTML oldal is készült, ami tartalmazza a végpontokat és adatmodelleket is a könnyebb átláthatóság kedvéért. Ezen a linken érthető el a teljes nézet: link
+A szerverről egy Swagger HTML oldal is készült, ami tartalmazza a végpontokat és adatmodelleket is a könnyebb átláthatóság kedvéért. Ezen a linken érthető el a teljes nézet: http://localhost:8080/swagger-ui/index.html#/
 
-[Kép]
+![image](https://user-images.githubusercontent.com/61664782/205374734-771a8436-d09b-4422-81cc-cbe0f7c1a20b.png)
 
 
 
