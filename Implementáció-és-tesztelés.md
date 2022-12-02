@@ -98,6 +98,12 @@ Admin jogosultságú felhasználónak lehetősége van bármelyik felhasználót
 
 ![image](https://user-images.githubusercontent.com/61664782/205373729-057bafdf-cf25-4c0c-b629-31feed6bd4f7.png)
 
+![image](https://user-images.githubusercontent.com/61664782/205376650-e8e435be-1bca-4924-9944-9e0bfccaa1cd.png)
+
+![image](https://user-images.githubusercontent.com/61664782/205376740-3d83eddd-01d3-4261-ac14-f206d23be500.png)
+
+
+
 
 
 ## Szerver
