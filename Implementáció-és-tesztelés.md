@@ -22,13 +22,14 @@ A projektünk egy webes alkalmazás, a felhasználók a böngészőt használva 
 A felhasználó egy egyedi felhasználónévvel, email címmel és jelszó megadásával regisztrálhat. Minden mező kitöltése kötelező, különben az oldal üzenetet dob fel. 
 Figyelmeztető üzenetet kapunk akkor is, ha a 2 jelszó nem egyezik, ha nem valid email címet adunk meg, vagy ha olyan felhasználó névvel regisztrálnánk, ami már létezik. 
 Ha minden mező rendben van, akkor a regisztráció sikeres, átnavigál minket az oldal a bejelentkeztető felületre.
-![image](https://user-images.githubusercontent.com/61664782/205315197-9cc7180e-3600-417e-bb8d-d1b2c28641df.png)
 
+![image](https://user-images.githubusercontent.com/61664782/205315197-9cc7180e-3600-417e-bb8d-d1b2c28641df.png)
 
 
 ##### Bejelentkezés:
 
 A felhasználó a korábban regisztrált felhasználónévvel és jelszóval tud belépni. Szintén minden mező kitöltése kötelező, különben az oldal üzenetet dob fel. Ha nem megfelelő adatokat adunk meg, az oldal figyelmeztet minket, és nem enged belépni. Sikeres bejelentkezés után a kezdőoldalra navigál minket az alkalmazás.
+
 ![image](https://user-images.githubusercontent.com/61664782/205315067-2a0b2cea-8e44-4b06-abb6-62965bdeaaed.png)
 
 
@@ -44,6 +45,7 @@ Itt található az összes felhasználók által feltöltött CAFF objektum. Leh
 Itt található az adott CAFF minden adata, vagyis hogy ki töltötte fel, mikor, milyen leírást adott hozzá és hogy mennyibe kerül. A kép mellett komment hozzáadására is lehetőség van. A felhasználó a saját kommentjét törölni is tudja bármelyik CAFF-nál. 
 Admin jogosultságú felhasználó bárki CAFF-ját és hozzászólását is tudja törölni ezen a nézeten.
 Itt van lehetőség a CAFF-ot megvenni is, a vásárlás gombra rákattintva az oldal megkérdezi, hogy biztos le akarjuk-e tölteni, ha igen, akkor feldobja, hogy melyik mappába szeretnénk az eszközünkre elmenteni.
+
 ![image](https://user-images.githubusercontent.com/61664782/205373193-31dfc2c5-ad61-4390-8916-a41abda75f12.png)
 
 
@@ -54,6 +56,7 @@ A felhasználó át tud navigálni a saját fiókjának beállításaihoz, ahol 
 A jelszó módosításához meg kell adni a jelenlegi jelszavunkat, ezáltal az oldal biztosítja, hogy más ne tudja módosítani azt. 
 Lehetőség van törölni is az egész felhasználói fiókot, ilyenkor a weboldal rákérdez, hogy biztos szeretnénk-e megtenni.
 Ezen az oldalon látható még a felhasználó által feltöltött CAFF-ok, itt van lehetősége törölnie ezeket, illetve újat feltölteni. Törléskor az oldal rákérdez, hogy valóban törölni szeretné-e.
+
 ![image](https://user-images.githubusercontent.com/61664782/205315659-286d7b9c-cf28-4bc8-94b9-15946669d516.png)
 
 
@@ -61,6 +64,7 @@ Ezen az oldalon látható még a felhasználó által feltöltött CAFF-ok, itt 
 ##### CAFF feltöltés:
 
 A felhasználó a saját gépéről ki tud választani egy CAFF fájlt, amit fel szeretne tölteni, továbbá meg kell adnia kötelezően egy nevet és egy leírást is hozzá. 
+
 ![image](https://user-images.githubusercontent.com/61664782/205316386-c5c03abb-fb1c-4a35-991a-78c65a3d2c87.png)
 
 
@@ -68,11 +72,13 @@ A felhasználó a saját gépéről ki tud választani egy CAFF fájlt, amit fel
 ##### Felhasználók törlése:
 
 Admin jogosultságú felhasználónak lehetősége van bármelyik felhasználót törölnie, ehhez egy külön oldalt biztosítunk, ahol az összes regisztrált felhasználó megjelenik egy listában. Mindegyik mellett megjelenik egy törlés gomb, amire rákattintva, törlődik az adott felhasználó.
+
 ![image](https://user-images.githubusercontent.com/61664782/205373051-18fd1049-fa84-4be8-81a8-9e16d2a9d379.png)
 
 
 
 ##### Üzenetek az oldaltól:
+
 ![image](https://user-images.githubusercontent.com/61664782/205373282-51561267-c75b-4102-9457-b9d0ba49c861.png)
 ![image](https://user-images.githubusercontent.com/61664782/205373345-07bc29cd-dec8-4bf6-963d-61dd02e396f2.png)
 ![image](https://user-images.githubusercontent.com/61664782/205373417-1adb4a3f-c75a-488f-84a3-d944f529e8ec.png)
