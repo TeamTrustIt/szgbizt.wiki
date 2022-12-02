@@ -110,10 +110,12 @@ Admin jogosultságú felhasználónak lehetősége van bármelyik felhasználót
 
 #### Szerver felépítése:
 
-A backendünk Java Spring Boot technológiával készült. Az adatok perzisztens tárolásához PostgreSql-t használunk. Két adatbázist hoztunk létre, az egyik a security, a másik a shop. A security felelős az alkalmazás biztonsággal kapcsolatos folyamataiért, míg a shop a vásárlási folyamatokért.
-Külön kontroller osztályok vannak a felhasználók, admin feladatok, illetve CAFF fájlok és kommentek kezelésére is. A kliens-szerver közti adatátvitelhez külön Request, Response és DTO osztályokat vezettünk be, a hatékonyabb működés érdekében, tehát hogy ne kérjünk le sokszor szükségtelen adatokat is adott feladat működésénél. 
+A backendünk Java Spring Boot technológiával készült. Az adatok perzisztens tárolásához PostgreSql-t használunk. Két adatbázist hoztunk létre, az egyik a security, a másik a shop. A security felelős az alkalmazás biztonsággal kapcsolatos, míg a shop a vásárlási folyamatokhoz szükséges adatok tárolásaiért.
+Külön kontroller osztályok állnak rendelkezésre a csak az admin, user, illetve mind a két típus számára használható funckiók elérésére (felhasználók, admin feladatok, illetve CAFF fájlok és kommentek kezelésére is). A kliens-szerver közti adatátvitelhez DTO osztályokat vezettünk be. A hatékonyabb működés érdekében specifikáltuk azok tartalmát, hogy elkerüljök a szükségtelen adatok utaztatását a hálózaton. 
 
 ##### Végpontok:
+
+Base route: /api/v1/secu-shop  
 
 - Security:
   -  POST		 /login    		
@@ -128,7 +130,7 @@ Külön kontroller osztályok vannak a felhasználók, admin feladatok, illetve 
   - DELETE     /caff-data/{caffDataId}	
 
 
-- CAFF data:
+- Secu-shop (felhasználók számára elérhető végpontok, akár user / admin szerepkör):
   - GET            /caff-data 
   - GET  	  	/caff-data /{caffDataId}  			
   - GET  		  /caff-data/{caffDataId}/caff
@@ -150,10 +152,9 @@ Külön kontroller osztályok vannak a felhasználók, admin feladatok, illetve 
 
 ##### Swagger:
 
-A szerverről egy Swagger HTML oldal is készült, ami tartalmazza a végpontokat és adatmodelleket is a könnyebb átláthatóság kedvéért. Ezen a linken érthető el a teljes nézet: http://localhost:8080/swagger-ui/index.html#/
+A szerverről egy Swagger HTML oldal is készült, ami tartalmazza a végpontokat és adatmodelleket is a könnyebb átláthatóság kedvéért. Ezen a linken érthető el a teljes nézet, amennyiben alkalmazásunk fut a háttérben: http://localhost:8080/swagger-ui/index.html#/
 
 ![image](https://user-images.githubusercontent.com/61664782/205374734-771a8436-d09b-4422-81cc-cbe0f7c1a20b.png)
-
 
 
 ##### Entitások a backenden:
@@ -180,7 +181,7 @@ A szerver a CIA és az AAA biztonsági követelményeinek megfelel:
 
 - Bizalmasság:
 
-  - A jelszó tárolása titkosítva történik, tehát még admin jogosultságú felhasználó sem férhet hozzá.
+  - A jelszó tárolása titkosítva történik, tehát még admin jogosultságú felhasználó sem férhet hozzá annak tartalmához.
 
 - Integritás: 
 
@@ -218,7 +219,7 @@ A szerver a CIA és az AAA biztonsági követelményeinek megfelel:
 Az architektúra dokumentációjában említett abuse case-k ellen -   vagyis, hogy a támadó a egy másik felhasználó nevében próbál meg műveleteket végrehajtani - jelszó alapú authentikációt vezettünk be, azaz minden felhasználó csak a saját adataihoz fér hozzá, csak azokat tudja módosítani, törölni. 
 Ezenkívül két féle szerepkör lett bevezetve, sima felhasználó és admin jogosultságú, ezt minden felhasználó bejelentkezésekor figyeljük és mindenki csak a saját felelősségi köréhez tartozó tevékenységeket végezheti el. 
 Mivel az adminisztrátorok tevékenységeit  nem korlátozzák a biztonsági követelmények, ezért minden esetben napló fájlba mentjük el, hogy milyen műveleteket hajtottak végre, így visszakövethetőek lesznek.
-Az adatokat illetéktelenek hozzáférése ellen védenünk kell, ezért a jelszavakat biztonságosan tároljuk és jelszó policy-t vezettünk be: kis és nagybetűket is tartalmazó, legalább 8 karakter hosszúaknak kell lenniük.
+Az adatokat illetéktelenek hozzáférése ellen védenünk kell, ezért a jelszavakat biztonságosan tároljuk és jelszó policy-t vezettünk be: kis és nagybetűket is tartalmazó, legalább 8 karakter hosszúaknak kell lenniük, valamint további megkötések kerültek meghatározásra egyéb bementi paraméterek esetén.
 
 ##### Fontosabb biztonsági mechanizmusok:
 
@@ -240,11 +241,18 @@ Az adatokat illetéktelenek hozzáférése ellen védenünk kell, ezért a jelsz
 
 #### Funkcionális tesztek - JUnit tesztek
 
+Az alkalmazás backend funkcionalitásait Junit tesztekkel igyekeztünk lehetőségek szerint minél inkább lefedni. A tesztesetek írása során törekedtünk a minél nagyobb kódlefedettség, a szélsőséges esetek elérésére is, így megközelítőleg 100 db teszteset készült el.
+
 #### Statikus kód analízis - backend - SpotBugs
 
 #### Statikus kód analízis - frontend - SonarQube
 
 #### Penetrációs teszt - Burp Suite
+
+#### Manuális tesztelés
+
+A backend által szolgált végpontok mindegyike Postman hívások segítségével végig lett tesztelve.   
+A backend és frontend elkészülése, majd azok összekapcsolása után sor került az alkalmazás felhasználói tesztelésére, mely során az elkészült komponensek egészét felületen keresztül használtuk. Itt igyekeztünk a felhasználó szemszögével megközelíteni az egyes folyamatokat és azok levezetését. Az esetlegesen kieső hibákat pedig ennek megfelelően egyeztettük, javítottuk.
 
 #### Egyéb?
 
@@ -260,10 +268,10 @@ Futtatni kell az `ng serve` parancsot a fejlesztői kiszolgálóhoz. Ezután a `
 
 Az alkalmazás alapértelmezetten tartalmazza a parsert, de a futtatásához szükség van a következőre: **GNU C++ Compiler** *(G++)*.
 
-*Comment: Ha nem fut, próbáljuk meg újratelepíteni a parsert. Ez akkor fordulhat elő, ha a jelenleg használt processzortól eltérő típusú processzorra épült.*
+*Comment: Ha esetleg nem futna, próbáljuk meg újratelepíteni a parsert az adott makefile-ból. Ez abban az esetben fordulhat elő, ha a jelenleg használt parse fájl más processzor típus által lett lebuildelve, mint ami jelenleg használatos.*
 
 #### Adatbázis
 
-1. Hozzon létre két adatbázist, az egyik a **security**, a másik a **shop**. A **security** felelős az alkalmazás biztonsággal kapcsolatos folyamataiért, míg a **shop** a vásárlási folyamatokért.
-2. Módosítsa az adatbázis-kapcsolatok tulajdonságaihoz szükséges attribútumokat az **application.properties** fájlban, ha szükséges.
-3. Futtassa a **create_table.sql** fájl parancsfájljait az egyes adatbázisokhoz az alkalmazás futtatásához szükséges táblák létrehozásához.
+1. Hozzon létre két adatbázist **security**, **shop** néven. A **security** felelős az alkalmazás biztonsággal kapcsolatos folyamatok adatainak, míg a **shop** a vásárlási folyamatok adatainak tárolásáért.
+2. Módosítsa az adatbázis kapcsolat létrehozásához szükséges beállításokat az **application.properties** fájlban, ha szükséges.
+3. Futtassa a **create_table.sql** fájl tartalmát az egyes adatbázisokhoz az alkalmazás futtatásához szükséges táblák létrehozásához.
