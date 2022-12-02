@@ -22,12 +22,14 @@ A projektünk egy webes alkalmazás, a felhasználók a böngészőt használva 
 A felhasználó egy egyedi felhasználónévvel, email címmel és jelszó megadásával regisztrálhat. Minden mező kitöltése kötelező, különben az oldal üzenetet dob fel. 
 Figyelmeztető üzenetet kapunk akkor is, ha a 2 jelszó nem egyezik, ha nem valid email címet adunk meg, vagy ha olyan felhasználó névvel regisztrálnánk, ami már létezik. 
 Ha minden mező rendben van, akkor a regisztráció sikeres, átnavigál minket az oldal a bejelentkeztető felületre.
+![image](https://user-images.githubusercontent.com/61664782/205315197-9cc7180e-3600-417e-bb8d-d1b2c28641df.png)
 
 
 
 ##### Bejelentkezés:
 
 A felhasználó a korábban regisztrált felhasználónévvel és jelszóval tud belépni. Szintén minden mező kitöltése kötelező, különben az oldal üzenetet dob fel. Ha nem megfelelő adatokat adunk meg, az oldal figyelmeztet minket, és nem enged belépni. Sikeres bejelentkezés után a kezdőoldalra navigál minket az alkalmazás.
+![image](https://user-images.githubusercontent.com/61664782/205315067-2a0b2cea-8e44-4b06-abb6-62965bdeaaed.png)
 
 
 
@@ -51,12 +53,14 @@ A felhasználó át tud navigálni a saját fiókjának beállításaihoz, ahol 
 A jelszó módosításához meg kell adni a jelenlegi jelszavunkat, ezáltal az oldal biztosítja, hogy más ne tudja módosítani azt. 
 Lehetőség van törölni is az egész felhasználói fiókot, ilyenkor a weboldal rákérdez, hogy biztos szeretnénk-e megtenni.
 Ezen az oldalon látható még a felhasználó által feltöltött CAFF-ok, itt van lehetősége törölnie ezeket, illetve újat feltölteni. Törléskor az oldal rákérdez, hogy valóban törölni szeretné-e.
+![image](https://user-images.githubusercontent.com/61664782/205315659-286d7b9c-cf28-4bc8-94b9-15946669d516.png)
 
 
 
 ##### CAFF feltöltés:
 
 A felhasználó a saját gépéről ki tud választani egy CAFF fájlt, amit fel szeretne tölteni, továbbá meg kell adnia kötelezően egy nevet és egy leírást is hozzá. 
+![image](https://user-images.githubusercontent.com/61664782/205316386-c5c03abb-fb1c-4a35-991a-78c65a3d2c87.png)
 
 
 
