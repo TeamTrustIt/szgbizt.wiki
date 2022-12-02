@@ -2,7 +2,7 @@
 
 A projektünk egy webes alkalmazás, a felhasználók a böngészőt használva érhetik el a klienst, amely Angular (Typescript) frontend keretrendszerrel került megvalósításra. A kliens a backend által kínált Rest API interfészen kommunikál a szerverrel. A kliens kéréseit a backend feldolgozza és visszaad JSON formájú üzeneteket, melyeket a kliens megjelenít a felhasználóknak. A szerver a felhasználók adatait és a CAFF fájlhoz tartozó metaadatokat tárolja. A backend Java Spring technológiával készült, a CAFF fájlfeldolgozás pedig C++ nyelven történik.
 
-## Fontosabb funkciók - tervezett kinézet
+## Fontosabb funkciók - kinézet
 
 #### Funkcionális követelmények:
 
@@ -15,7 +15,7 @@ A projektünk egy webes alkalmazás, a felhasználók a böngészőt használva 
 - Az adminisztrátor be tud lépni
 - Az adminisztrátor törölhet felhasználót
 
-#### Wireframek és tényleges megvalósítás
+#### Megvalósítás
 
 ##### Regisztráció 
 
@@ -44,6 +44,7 @@ Itt található az összes felhasználók által feltöltött CAFF objektum. Leh
 Itt található az adott CAFF minden adata, vagyis hogy ki töltötte fel, mikor, milyen leírást adott hozzá és hogy mennyibe kerül. A kép mellett komment hozzáadására is lehetőség van. A felhasználó a saját kommentjét törölni is tudja bármelyik CAFF-nál. 
 Admin jogosultságú felhasználó bárki CAFF-ját és hozzászólását is tudja törölni ezen a nézeten.
 Itt van lehetőség a CAFF-ot megvenni is, a vásárlás gombra rákattintva az oldal megkérdezi, hogy biztos le akarjuk-e tölteni, ha igen, akkor feldobja, hogy melyik mappába szeretnénk az eszközünkre elmenteni.
+![image](https://user-images.githubusercontent.com/61664782/205373193-31dfc2c5-ad61-4390-8916-a41abda75f12.png)
 
 
 
@@ -67,10 +68,20 @@ A felhasználó a saját gépéről ki tud választani egy CAFF fájlt, amit fel
 ##### Felhasználók törlése:
 
 Admin jogosultságú felhasználónak lehetősége van bármelyik felhasználót törölnie, ehhez egy külön oldalt biztosítunk, ahol az összes regisztrált felhasználó megjelenik egy listában. Mindegyik mellett megjelenik egy törlés gomb, amire rákattintva, törlődik az adott felhasználó.
+![image](https://user-images.githubusercontent.com/61664782/205373051-18fd1049-fa84-4be8-81a8-9e16d2a9d379.png)
 
 
 
 ##### Üzenetek az oldaltól:
+![image](https://user-images.githubusercontent.com/61664782/205373282-51561267-c75b-4102-9457-b9d0ba49c861.png)
+![image](https://user-images.githubusercontent.com/61664782/205373345-07bc29cd-dec8-4bf6-963d-61dd02e396f2.png)
+![image](https://user-images.githubusercontent.com/61664782/205373417-1adb4a3f-c75a-488f-84a3-d944f529e8ec.png)
+![image](https://user-images.githubusercontent.com/61664782/205373446-f7c7b1cf-5ba5-40a8-8427-1b7ca8761dec.png)
+![image](https://user-images.githubusercontent.com/61664782/205373534-c4b576b0-bf90-4553-aa5d-ba990ceeeb13.png)
+![image](https://user-images.githubusercontent.com/61664782/205373625-297a88e0-3c16-4bc6-b80f-946169f60c86.png)
+![image](https://user-images.githubusercontent.com/61664782/205373712-c78d7988-7fb4-43ef-a8d1-f9cd2fbedc2c.png)
+![image](https://user-images.githubusercontent.com/61664782/205373729-057bafdf-cf25-4c0c-b629-31feed6bd4f7.png)
+
 
 ## Szerver
 
