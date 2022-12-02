@@ -105,7 +105,7 @@ Admin jogosultságú felhasználónak lehetősége van bármelyik felhasználót
 #### Szerver felépítése:
 
 A backendünk Java Spring Boot technológiával készült. Az adatok perzisztens tárolásához PostgreSql-t használunk. Két adatbázist hoztunk létre, az egyik a security, a másik a shop. A security felelős az alkalmazás biztonsággal kapcsolatos folyamataiért, míg a shop a vásárlási folyamatokért.
-Külön kontroller osztályok vannak a felhasználók, admin feladatok, illetve CAFF fájlok és kommentek kezelésére is. A kliens-szerver közti adatátvitelhez külön Request, Response és DTO osztályokat vezettünk be, a hatékonyabb működés miatt, tehát hogy ne kérjünk le sokszor szükségtelen adatokat is adott feladat működésénél. 
+Külön kontroller osztályok vannak a felhasználók, admin feladatok, illetve CAFF fájlok és kommentek kezelésére is. A kliens-szerver közti adatátvitelhez külön Request, Response és DTO osztályokat vezettünk be, a hatékonyabb működés érdekében, tehát hogy ne kérjünk le sokszor szükségtelen adatokat is adott feladat működésénél. 
 
 ##### Végpontok:
 
@@ -223,12 +223,13 @@ Az adatokat illetéktelenek hozzáférése ellen védenünk kell, ezért a jelsz
 - Autorizáció, elkülönülő jogosultsági szerepkörök
 - Egyedi felhasználónév - jelszó párossal lehet csak regisztrálni
 - Kötelező mezők kitöltésénél az oldal jelez, ha nem történt meg a kitöltés
-- Inputok  validálása
+- Inputok validálása
 - A belépéskor visszakapott JWT token-nek lejárati ideje van, ennek lejárta után az oldal kijelentkezteti a felhasználót
 - Naplózás
 - Személyes adatok titkosítása, jelszó policy
-- rootok védelme, auth guard, admin guard
-- Basic auth???
+- Frontend route-okat az AdminGuard és AuthGuard védi
+- Authentikációs token-t Bearer header-ben utaztatjuk
+
 
 ## Tesztelés
 
@@ -246,23 +247,7 @@ Az adatokat illetéktelenek hozzáférése ellen védenünk kell, ezért a jelsz
 
 ### Frontend
 
-A projekt [[Angular CLI](https://github.com/angular/angular-cli)](https://github.com/angular/angular-cli) 13.3.7 verzióval lett generálva.
-
-#### Fejlesztői szerver
-
-Futtatni kell az `ng serve` parancsot a fejlesztői kiszolgálóhoz??. Ezután a `http://localhost:4200/` címre navigálva megjelenik a webalkalmazás. Az webalkalmazás automatikusan újratöltődik, ha módosítjuk valamelyik fájlt.
-
-#### Code scaffolding
-
-Futtassuk az `ng generate component component-name` parancsot, ha új komponenst szeretnénk generálni. Szintén használhatjuk az `ng generate directive|pipe|service|class|guard|interface|enum|module` parancsot is.
-
-#### Build
-
-Futtassuk az `ng build` parancsot az alkalmazás build-eléséhez. The build artifacts a `dist/` könyvtárban lesznek tárolva. ??
-
-#### Further help
-
-Ha további segítség kell az Angular CLI-al kapcsolatban, használjuk a  `ng help` parancsot, vagy keressük fel a következő oldalt: Angular CLI Overview and Command Reference](https://angular.io/cli).
+Futtatni kell az `ng serve` parancsot a fejlesztői kiszolgálóhoz. Ezután a `http://localhost:4200/` címre navigálva megjelenik a webalkalmazás. A backend-del való kommunikációhoz az enviroment.ts fájlban szükséges lehet módosítani a backend elérési útvonalát.
 
 ### Backend
 
