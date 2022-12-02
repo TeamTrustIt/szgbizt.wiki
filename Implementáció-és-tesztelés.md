@@ -1,5 +1,3 @@
-# Dokumentáció
-
 ## A rendszer felépítése és felhasznált technológiák
 
 A projektünk egy webes alkalmazás, a felhasználók a böngészőt használva érhetik el a klienst, amely Angular (Typescript) frontend keretrendszerrel került megvalósításra. A kliens a backend által kínált Rest API interfészen kommunikál a szerverrel. A kliens kéréseit a backend feldolgozza és visszaad JSON formájú üzeneteket, melyeket a kliens megjelenít a felhasználóknak. A szerver a felhasználók adatait és a CAFF fájlhoz tartozó metaadatokat tárolja. A backend Java Spring technológiával készült, a CAFF fájlfeldolgozás pedig C++ nyelven történik.
@@ -72,42 +70,43 @@ Admin jogosultságú felhasználónak lehetősége van bármelyik felhasználót
 
 ## Szerver
 
-#### Szerver felépítése:???
+#### Szerver felépítése:
 
 A backendünk Java Spring Boot technológiával készült. Az adatok perzisztens tárolásához PostgreSql-t használunk. Két adatbázist hoztunk létre, az egyik a security, a másik a shop. A security felelős az alkalmazás biztonsággal kapcsolatos folyamataiért, míg a shop a vásárlási folyamatokért.
 Külön kontroller osztályok vannak a felhasználók, admin feladatok, illetve CAFF fájlok és kommentek kezelésére is. A kliens-szerver közti adatátvitelhez külön Request, Response és DTO osztályokat vezettünk be, a hatékonyabb működés miatt, tehát hogy ne kérjünk le sokszor szükségtelen adatokat is adott feladat működésénél. 
 
 ##### Végpontok:
 
-- Bejelentkezés/regisztráció:
+- Security:
   -  POST		 /login    		
   -  POST		 /registration
   -  POST         /logout
 - User:
-  - GET  		  /users/{userId}  	
-  - PUT	        /users/{userId}  	
-  - DELETE  	/users/{userId}		
+  - GET  		  /users/{userId}  		
+  - DELETE  	/users/{userId}	
+  - DELETE      /comments/{commentId}
+  - DELETE     /caff-data/{caffDataId}	
 
 
 - CAFF data:
 
-  - GET  	  	/caff-data    			
 
+  - GET            /caff-data 
+  - GET  	  	/caff-data /{caffDataId}  			
   - GET  		  /caff-data/{caffDataId}/caff
-
   - POST		  /caff-data			
-
   - DELETE	  /caff-data/{caffDataId}		
+  - GET            /images/{filename}
 
-- Comment data:
-
-  - POST 		/comments/{caffId}	
-
-  - DELETE 	/comments/{commentId}			
+  - POST 		/caff-data/{caffDataId}/comments		
+  - PATCH      /users/{userId}/password
+  - PATCH      /users/{userId}/profile	
 
 - Admin:
 
-  - GET			/admin/users			
+  - GET			/admin/users	
+
+  - GET			/admin/users/{userId}		
 
   - DELETE     /admin/users/{userId}   		
 
@@ -128,17 +127,15 @@ A szerverről egy Swagger HTML oldal is készült, ami tartalmazza a végpontoka
 
 ##### Entitások a backenden:
 
-##### 	![image-20221127205531736](C:\Users\zsofi\AppData\Roaming\Typora\typora-user-images\image-20221127205531736.png)
-
 
 
 ##### DTO-k:
 
-![image-20221127205550994](C:\Users\zsofi\AppData\Roaming\Typora\typora-user-images\image-20221127205550994.png)
+
 
 ##### Requests:
 
-![image-20221127205620808](C:\Users\zsofi\AppData\Roaming\Typora\typora-user-images\image-20221127205620808.png)
+
 
 #### Szerver biztonsága:
 
@@ -146,12 +143,11 @@ A szerver a CIA és az AAA biztonsági követelményeinek megfelel:
 
 - Bizalmasság:
 
-  - A jelszó tárolása titkosítva történik, tehát még admin jogosultságú felhasználó sem férhet hozzá. ??
-  - Személyes adatok???
+  - A jelszó tárolása titkosítva történik, tehát még admin jogosultságú felhasználó sem férhet hozzá.
 
 - Integritás: 
 
-  Belépéskor a szerver visszaad egy JWT tokent, ami felhasználóhoz kötött és tartalmazza, hogy admin jogosultságú a felhasználó vagy sem, tehát a következő biztonsági funkcionalitásokat szolgálja ki: ??
+  Belépéskor a szerver visszaad egy JWT tokent, ami felhasználóhoz kötött és tartalmazza, hogy admin jogosultságú a felhasználó vagy sem, tehát a következő biztonsági funkcionalitásokat szolgálja ki: 
 
   - A felhasználók csak saját adataikat módosíthatják belépés után
   - Felhasználók csak a saját fiókjukat törölhetik belépés után
@@ -162,8 +158,8 @@ A szerver a CIA és az AAA biztonsági követelményeinek megfelel:
 
 - Elérhetőség:
 
-  - Felhasználók internet kapcsolattal el tudják érni az oldalt, ezáltal CAFF fájlt feltölteni/letölteni is tud, keresni ezek között, illetve hozzászólást írni, adataikat módosítani
-  - Adminisztrátorok bármikor tudnak az oldalon módosításokat végezni
+  - Felhasználók a szerver indítása után internet kapcsolattal el tudják érni az oldalt, ezáltal CAFF fájlt feltölteni/letölteni is tud, keresni ezek között, illetve hozzászólást írni, adataikat módosítani
+  - Adminisztrátorok tudnak az oldalon módosításokat végezni
 
 - Autentikáció:
 
@@ -180,20 +176,39 @@ A szerver a CIA és az AAA biztonsági követelményeinek megfelel:
   - Felhasználók tevékenységei napló fájlba vannak elmentve
   - Adminisztrátorok tevékenységei napló fájlba vannak elmentve
 
-- Egyéb (ezek hova tartoznak????)
+#### Támadó modell elleni védekezés
 
-  - A belépéskor visszakapott JWT token-nek lejárati ideje van, ennek lejárta után az oldal kijelentkezteti a felhasználót.
-  - Basic auth???
-  - Nem elég erős a jelszó - google feature???
-  - Kétféle jogosultság: felhasználó és adminisztrátor, különböző jogosultsági körrel
-  - Egyedi felhasználónév - jelszó párossal lehet csak regisztrálni, ezzel garantálva, hogy ???
-  - Email cím formájának validálása ??
-  - Kötelező mezők kitöltésénél az oldal jelez, ha nem történt meg a kitöltés
-  - rootok védelme, auth guard, admin guard
+Az architektúra dokumentációjában említett abuse case-k ellen -   vagyis, hogy a támadó a egy másik felhasználó nevében próbál meg műveleteket végrehajtani - jelszó alapú authentikációt vezettünk be, azaz minden felhasználó csak a saját adataihoz fér hozzá, csak azokat tudja módosítani, törölni. 
+Ezenkívül két féle szerepkör lett bevezetve, sima felhasználó és admin jogosultságú, ezt minden felhasználó bejelentkezésekor figyeljük és mindenki csak a saját felelősségi köréhez tartozó tevékenységeket végezheti el. 
+Mivel az adminisztrátorok tevékenységeit  nem korlátozzák a biztonsági követelmények, ezért minden esetben napló fájlba mentjük el, hogy milyen műveleteket hajtottak végre, így visszakövethetőek lesznek.
+Az adatokat illetéktelenek hozzáférése ellen védenünk kell, ezért a jelszavakat biztonságosan tároljuk és jelszó policy-t vezettünk be: kis és nagybetűket is tartalmazó, legalább 8 karakter hosszúaknak kell lenniük.
 
-### Valami támadómodell cucc?? - architektúrában volt
+##### Fontosabb biztonsági mechanizmusok:
+
+Összegezve tehát a támadások elleni védelem érdekében ezekkel a biztonsági mechanizmusokkal láttuk el a webshopot:
+
+- Autentikáció, hitelesítés jelszóval
+- Autorizáció, elkülönülő jogosultsági szerepkörök
+- Egyedi felhasználónév - jelszó párossal lehet csak regisztrálni
+- Kötelező mezők kitöltésénél az oldal jelez, ha nem történt meg a kitöltés
+- Inputok  validálása
+- A belépéskor visszakapott JWT token-nek lejárati ideje van, ennek lejárta után az oldal kijelentkezteti a felhasználót
+- Naplózás
+- Személyes adatok titkosítása, jelszó policy
+- rootok védelme, auth guard, admin guard
+- Basic auth???
 
 ## Tesztelés
+
+#### Funkcionális tesztek - JUnit tesztek
+
+#### Statikus kód analízis - backend - SpotBugs
+
+#### Statikus kód analízis - frontend - SonarQube
+
+#### Penetrációs teszt - Burp Suite
+
+#### Egyéb?
 
 ## Oldal elérése
 
