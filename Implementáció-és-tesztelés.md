@@ -111,7 +111,7 @@ Admin jogosultságú felhasználónak lehetősége van bármelyik felhasználót
 #### Szerver felépítése:
 
 A backendünk Java Spring Boot technológiával készült. Az adatok perzisztens tárolásához PostgreSql-t használunk. Két adatbázist hoztunk létre, az egyik a security, a másik a shop. A security felelős az alkalmazás biztonsággal kapcsolatos, míg a shop a vásárlási folyamatokhoz szükséges adatok tárolásaiért.
-Külön kontroller osztályok állnak rendelkezésre a csak az admin, user, illetve mind a két típus számára használható funckiók elérésére (felhasználók, admin feladatok, illetve CAFF fájlok és kommentek kezelésére is). A kliens-szerver közti adatátvitelhez DTO osztályokat vezettünk be. A hatékonyabb működés érdekében specifikáltuk azok tartalmát, hogy elkerüljök a szükségtelen adatok utaztatását a hálózaton. 
+Külön kontroller osztályok állnak rendelkezésre csak az admin, user, illetve mind a két típus számára használható funckiók elérésére (felhasználók, admin feladatok, illetve CAFF fájlok és kommentek kezelésére is). A kliens-szerver közti adatátvitelhez DTO osztályokat vezettünk be. A hatékonyabb működés érdekében specifikáltuk azok tartalmát, hogy elkerüljök a szükségtelen adatok utaztatását a hálózaton. 
 
 ##### Végpontok:
 
@@ -173,6 +173,11 @@ A szerverről egy Swagger HTML oldal is készült, ami tartalmazza a végpontoka
 
 ![image](https://user-images.githubusercontent.com/61664782/205376461-61477bbf-b5fa-4b35-9f40-14beb8969bfb.png)
 
+
+##### Adatbázis sémák:
+![image](https://user-images.githubusercontent.com/61664782/205449611-69fccb95-e60f-4d56-8848-91c0e06ae1ff.png)
+
+![image](https://user-images.githubusercontent.com/61664782/205449619-ef04f3ba-d273-4254-8289-a9567b94dbfc.png)
 
 
 #### Szerver biztonsága:
