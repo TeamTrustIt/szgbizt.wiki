@@ -68,7 +68,7 @@ Ezen az oldalon látható még a felhasználó által feltöltött CAFF-ok, itt 
 
 A felhasználó a saját gépéről ki tud választani egy CAFF fájlt, amit fel szeretne tölteni, továbbá meg kell adnia kötelezően egy nevet és egy leírást is hozzá. 
 
-![image](https://user-images.githubusercontent.com/61664782/205316386-c5c03abb-fb1c-4a35-991a-78c65a3d2c87.png)
+![image](https://user-images.githubusercontent.com/61664782/205454391-fcdab13e-f4e6-4966-a5f8-1ba0adcf4b44.png)
 
 
 
