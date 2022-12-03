@@ -19,7 +19,7 @@ A projektünk egy webes alkalmazás, a felhasználók a böngészőt használva 
 
 ##### Regisztráció 
 
-A felhasználó egy egyedi felhasználónévvel, email címmel és jelszó megadásával regisztrálhat. Minden mező kitöltése kötelező, különben az oldal üzenetet dob fel. 
+A felhasználó egy egyedi felhasználónévvel, email címmel és jelszó megadásával regisztrálhat. Minden mező kitöltése kötelező, különben az oldal üzenetet dob fel. Felhasználó név legalább 4 karakter hosszúságú kell legyen, és tartalmazhat számot, illetve betűket. A jelszó policy pedig a 8 karakter hosszúság, és csak betűt tartalmazhat.
 Figyelmeztető üzenetet kapunk akkor is, ha a 2 jelszó nem egyezik, ha nem valid email címet adunk meg, vagy ha olyan felhasználó névvel regisztrálnánk, ami már létezik. 
 Ha minden mező rendben van, akkor a regisztráció sikeres, átnavigál minket az oldal a bejelentkeztető felületre.
 
