@@ -157,26 +157,12 @@ A szerverről egy Swagger HTML oldal is készült, ami tartalmazza a végpontoka
 ![image](https://user-images.githubusercontent.com/61664782/205374734-771a8436-d09b-4422-81cc-cbe0f7c1a20b.png)
 
 
-##### Entitások a backenden:
-
-![image](https://user-images.githubusercontent.com/61664782/205376386-22ceef0a-4aaf-4d70-8706-065e295a5405.png)
-
-
-
-##### DTO-k:
-
-![image](https://user-images.githubusercontent.com/61664782/205376428-6362116d-c471-430a-ab76-28d223a7b706.png)
-
-
-
-##### Requests:
-
-![image](https://user-images.githubusercontent.com/61664782/205376461-61477bbf-b5fa-4b35-9f40-14beb8969bfb.png)
-
-
 ##### Adatbázis sémák:
+
+###### Shop
 ![image](https://user-images.githubusercontent.com/61664782/205449611-69fccb95-e60f-4d56-8848-91c0e06ae1ff.png)
 
+###### Security
 ![image](https://user-images.githubusercontent.com/61664782/205449619-ef04f3ba-d273-4254-8289-a9567b94dbfc.png)
 
 
@@ -268,6 +254,8 @@ A backend és frontend elkészülése, majd azok összekapcsolása után sor ker
 Futtatni kell az `ng serve` parancsot a fejlesztői kiszolgálóhoz. Ezután a `http://localhost:4200/` címre navigálva megjelenik a webalkalmazás. A backend-del való kommunikációhoz az enviroment.ts fájlban szükséges lehet módosítani a backend elérési útvonalát.
 
 ### Backend
+
+A backend futtatásához szükséges a **JDK 11**, illetve a **Gradle** projektépítő eszköz. Ezen felül ajánlott **Windows** operációs rendszeren futtatni. 
 
 #### Parser
 
