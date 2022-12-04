@@ -250,12 +250,6 @@ Az adatokat illetéktelenek hozzáférése ellen védenünk kell, ezért a jelsz
 
 Az alkalmazás backend funkcionalitásait Junit tesztekkel igyekeztünk lehetőségek szerint minél inkább lefedni. A tesztesetek írása során törekedtünk a minél nagyobb kódlefedettség, a szélsőséges esetek elérésére is, így megközelítőleg 100 db teszteset készült el.
 
-#### Statikus kód analízis - backend - SpotBugs
-
-#### Statikus kód analízis - frontend - SonarQube
-
-#### Penetrációs teszt - Burp Suite
-
 #### Manuális tesztelés
 
 A backend által szolgált végpontok mindegyike Postman hívások segítségével végig lett tesztelve.   
