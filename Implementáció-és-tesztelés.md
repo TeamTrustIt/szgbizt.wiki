@@ -86,7 +86,9 @@ Admin jogosultságú felhasználónak lehetősége van bármelyik felhasználót
 
 ![image](https://user-images.githubusercontent.com/61664782/205373417-1adb4a3f-c75a-488f-84a3-d944f529e8ec.png)
 
-![image](https://user-images.githubusercontent.com/61664782/205373446-f7c7b1cf-5ba5-40a8-8427-1b7ca8761dec.png)
+![image](https://user-images.githubusercontent.com/61664782/205491419-e8025723-8581-48df-8303-3a31019675ce.png)
+
+![image](https://user-images.githubusercontent.com/61664782/205491436-f574707c-9c84-4ef3-905c-14c42dd12c1e.png)
 
 ![image](https://user-images.githubusercontent.com/61664782/205373712-c78d7988-7fb4-43ef-a8d1-f9cd2fbedc2c.png)
 
