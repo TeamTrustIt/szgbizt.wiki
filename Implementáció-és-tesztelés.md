@@ -257,7 +257,37 @@ Az alkalmazás backend funkcionalitásait Junit tesztekkel igyekeztünk lehetős
 A backend által szolgált végpontok mindegyike Postman hívások segítségével végig lett tesztelve.   
 A backend és frontend elkészülése, majd azok összekapcsolása után sor került az alkalmazás felhasználói tesztelésére, mely során az elkészült komponensek egészét felületen keresztül használtuk. Itt igyekeztünk a felhasználó szemszögével megközelíteni az egyes folyamatokat és azok levezetését. Az esetlegesen kieső hibákat pedig ennek megfelelően egyeztettük, javítottuk.
 
-#### Egyéb?
+### Biztonsági tesztelés
+
+A teljes rendszer biztonsági teszteléséhez két eszközt használtunk, melyek a Spotbugs és a Burp Suite voltak.
+
+### Spotbugs
+
+A Spotbugs egy statikus kódelemző szoftver Java környezethez. Ennek az eszköznek a segítségével a backend tesztelését végeztük.
+
+**Előkészületek**
+
+Az eszköz használatához szükség volt a backend buildelésére, annak érdekében, hogy az állomány elemezhető lehessen a szoftver segítségével. A kiadott virtuális gépen futattuk a tesztet és kapcsoltuk hozzá a forráskódot, hogy az eszköz összekösse a hibákat a hibás sorokkal.
+
+**Eredmények**
+
+Egyetlen olyan hibát kaptunk, amivel foglalkozni kellett, ezt az alábbi képen látható:
+
+<img width="1272" alt="Képernyőfotó 2022-12-04 - 18 32 11" src="https://user-images.githubusercontent.com/61835324/205506186-c1b25863-f86d-4cc8-b81b-a59a9eb548e2.png">
+
+A hiba javításra került, ezek után az eszköz nem jelzett több magas veszélyességű problémát.
+
+### Burp Suite
+
+A Burp Suite segítségével webalkalmazások biztonsági tesztelését tudjuk végezni.
+
+**Előkészületek**
+
+A teszteléshez szükség volt a backend és frontend elindítására, valamint a szoftver letöltésére és megfelelő feltelepítésére és felkonfigurálására. Megfigyelt URL tartományoknak a `http://localhost:4200`, valamint a `http:localhost:8080` lett beállítva annak érdekében, hogy a szerver, valamint a kliens oldalról érkező üzeneteket is tudjuk monitorozni/megváltoztatni.
+
+**Eredmények**
+
+A tesztelés során elsősorban az SQL Injection és XSS sérülékenységek kerültek előtérbe, azonban egyiket sem sikerült sikeresen végrehajtani, így az alkalmazás biztonságosnak bizonyult ezeken a területeken. Minden bemenet szűrve volt, valamint az adatok nem voltak módosíthatóak a HTTP üzenetekben sem, ezzel megkerülhetetlenné téve a kliens oldalon felállított bemenetre vonatkozó szabályokat.  
 
 ## Oldal elérése
 
