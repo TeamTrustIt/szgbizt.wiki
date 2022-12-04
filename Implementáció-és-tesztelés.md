@@ -157,6 +157,22 @@ A szerverről egy Swagger HTML oldal is készült, ami tartalmazza a végpontoka
 ![image](https://user-images.githubusercontent.com/61664782/205374734-771a8436-d09b-4422-81cc-cbe0f7c1a20b.png)
 
 
+##### Entitások a backenden:
+
+![image](https://user-images.githubusercontent.com/61664782/205488070-da249123-f6f5-4334-a9e5-6ab64a21aede.png)
+
+
+##### DTO-k:
+![image](https://user-images.githubusercontent.com/61664782/205488075-7bc7d68a-272d-4780-a026-91dd89ead70a.png)
+
+
+
+##### Requests:
+
+![image](https://user-images.githubusercontent.com/61664782/205488091-e822e8c2-28a2-48a8-b26a-090ebead0a68.png)
+
+
+
 ##### Adatbázis sémák:
 
 ###### Shop
